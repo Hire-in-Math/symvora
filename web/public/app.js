@@ -146,7 +146,7 @@ function check() {
     h("main", {},
       title("What's bothering you?"),
       h("p", { class: "lede" }, "Tap what fits, or write it in your own words and language."),
-      box, chips, alertSlot,
+      box, alertSlot, chips,
       state.error && h("p", { class: "error", role: "alert" }, state.error),
       segmented("age", "Who is it for?", AGES, "age"),
       segmented("duration", "How long has it lasted?", DURATIONS, "duration"),

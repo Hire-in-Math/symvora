@@ -153,9 +153,10 @@ private fun Check(model: SymvoraViewModel) {
                 cursorColor = paint.ink,
             ),
         )
+        // Right under the text box, so it stays in view while typing.
+        if (!model.redFlags.isCrisis(symptoms)) EmergencyNote(model.redFlags.emergencies(symptoms))
         Spacer(Modifier.height(14.dp))
         Chips(Common, draft.chips) { model.draft = draft.copy(chips = it) }
-        if (!model.redFlags.isCrisis(symptoms)) EmergencyNote(model.redFlags.emergencies(symptoms))
         model.error?.let { Text(it, Modifier.padding(top = 18.dp), style = Type.strong, color = paint.danger) }
         Segments("Who is it for?", Age.entries, draft.age, Age::label) { model.draft = draft.copy(age = it) }
         Segments("How long has it lasted?", Duration.entries, draft.duration, Duration::label) { model.draft = draft.copy(duration = it) }

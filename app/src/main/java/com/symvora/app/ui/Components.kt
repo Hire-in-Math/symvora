@@ -26,8 +26,8 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.imePadding
-import androidx.compose.foundation.layout.isImeVisible
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -58,6 +58,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathOperation
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -102,11 +103,10 @@ fun Wall(band: @Composable ColumnScope.() -> Unit, content: @Composable ColumnSc
     }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun TabBar(current: Tab, onOpen: (Tab) -> Unit) {
     // While typing, the keyboard needs the room more than the tabs do.
-    if (WindowInsets.isImeVisible) {
+    if (WindowInsets.ime.getBottom(LocalDensity.current) > 0) {
         Spacer(Modifier.height(12.dp))
         return
     }
