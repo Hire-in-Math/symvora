@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8' ?>
+<testsuite name="com.symvora.app.AppFlowTest" tests="2" failures="0" errors="0" skipped="0" time="26.638" timestamp="2026-12-23T20:32:57" hostname="localhost">
+  <properties>
+    <property name="device" value="emulator-5554 - 14" />
+    <property name="flavor" value="" />
+    <property name="project" value=":app" />
+  </properties>
+  <testcase name="warnsAboutEmergenciesAndSendsNoCrisisToTheServer" classname="com.symvora.app.AppFlowTest" time="5.388" />
+  <testcase name="checkSymptomsThenFindThemInHistory" classname="com.symvora.app.AppFlowTest" time="20.089" />
+</testsuite>
