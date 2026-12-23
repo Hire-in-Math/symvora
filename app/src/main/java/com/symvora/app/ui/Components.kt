@@ -85,13 +85,12 @@ private val Rounded = RoundedCornerShape(10.dp)
 fun Wall(band: @Composable ColumnScope.() -> Unit, content: @Composable ColumnScope.() -> Unit) {
     val paint = LocalPaint.current
     Column(Modifier.fillMaxWidth().fillMaxHeight().background(paint.wall).imePadding()) {
-        Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.TopCenter) {
+        Box(Modifier.weight(1f).fillMaxWidth().statusBarsPadding(), contentAlignment = Alignment.TopCenter) {
             Column(
                 Modifier
                     .widthIn(max = 560.dp)
                     .fillMaxWidth()
                     .verticalScroll(rememberScrollState())
-                    .statusBarsPadding()
                     .padding(start = Edge, end = Edge, top = 26.dp, bottom = 32.dp),
                 content = content,
             )

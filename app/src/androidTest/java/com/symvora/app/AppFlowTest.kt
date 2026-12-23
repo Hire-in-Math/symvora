@@ -78,6 +78,7 @@ class AppFlowTest {
 
     private fun shot(name: String) {
         compose.waitForIdle()
+        Thread.sleep(1500) // Lets the screen and keyboard catch up with the test.
         val out = InstrumentationRegistry.getInstrumentation().uiAutomation.executeShellCommand("screencap -p /data/local/tmp/symvora-$name.png")
         ParcelFileDescriptor.AutoCloseInputStream(out).use { it.readBytes() }
     }
