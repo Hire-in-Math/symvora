@@ -14,6 +14,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
@@ -21,12 +22,11 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.imePadding
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -43,8 +43,10 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -58,7 +60,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathOperation
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
@@ -81,11 +83,24 @@ import com.symvora.app.ui.theme.Type
 private val Edge = 22.dp
 private val Rounded = RoundedCornerShape(10.dp)
 
+/** True while the keyboard is open. */
+private val LocalTyping = compositionLocalOf { false }
+
 /** The pale wall, which scrolls, above the painted band, which stays put. */
 @Composable
 fun Wall(band: @Composable ColumnScope.() -> Unit, content: @Composable ColumnScope.() -> Unit) {
     val paint = LocalPaint.current
-    Column(Modifier.fillMaxWidth().fillMaxHeight().background(paint.wall).imePadding()) {
+    BoxWithConstraints(Modifier.fillMaxSize().background(paint.wall).imePadding()) {
+        // Some phones report the keyboard and others just shrink the window. Losing height covers both.
+        val typing = maxHeight < (LocalConfiguration.current.screenHeightDp * 0.8f).dp
+        CompositionLocalProvider(LocalTyping provides typing) { WallContent(band, content) }
+    }
+}
+
+@Composable
+private fun WallContent(band: @Composable ColumnScope.() -> Unit, content: @Composable ColumnScope.() -> Unit) {
+    val paint = LocalPaint.current
+    Column(Modifier.fillMaxSize()) {
         Box(Modifier.weight(1f).fillMaxWidth().statusBarsPadding(), contentAlignment = Alignment.TopCenter) {
             Column(
                 Modifier
@@ -106,7 +121,7 @@ fun Wall(band: @Composable ColumnScope.() -> Unit, content: @Composable ColumnSc
 @Composable
 fun TabBar(current: Tab, onOpen: (Tab) -> Unit) {
     // While typing, the keyboard needs the room more than the tabs do.
-    if (WindowInsets.ime.getBottom(LocalDensity.current) > 0) {
+    if (LocalTyping.current) {
         Spacer(Modifier.height(12.dp))
         return
     }

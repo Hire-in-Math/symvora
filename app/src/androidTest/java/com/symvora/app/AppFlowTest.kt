@@ -138,7 +138,10 @@ class AppFlowTest {
             compose.onNode(hasSetTextAction()).performTextInput("I have chest pain")
             compose.onNodeWithText("This can be an emergency: chest pain", substring = true).performScrollTo().assertIsDisplayed()
             shot("9-keyboard")
+            compose.onNodeWithText("History").assertDoesNotExist() // The tabs make room for the keyboard...
             Espresso.closeSoftKeyboard()
+            Thread.sleep(1000)
+            see("History") // ...and come back after it.
 
             api.failure = "Couldn't reach Symvora."
             tap("Check symptoms")
