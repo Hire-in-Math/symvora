@@ -1,6 +1,8 @@
 *.iml
 .gradle
-/local.properties
+.kotlin
+build/
+local.properties
 /.idea/caches
 /.idea/libraries
 /.idea/modules.xml
@@ -8,9 +10,17 @@
 /.idea/navEditor.xml
 /.idea/assetWizardSettings.xml
 .DS_Store
-/build
-/captures
+captures/
 .externalNativeBuild
 .cxx
-local.properties
+node_modules/
+.netlify
+
+# Never commit keys or built apps
 .env
+*.jks
+*.keystore
+keystore.properties
+*.apk
+*.aab
+app/release/

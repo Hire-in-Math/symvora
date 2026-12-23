@@ -1,0 +1,58 @@
+name: Build and test
+
+on:
+  push:
+  workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test the website and server
+        working-directory: web
+        run: npm ci && npm test
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build and test the app
+        id: gradle
+        run: ./gradlew testDebugUnitTest lintDebug assembleDebug bundleRelease --stacktrace 2>&1 | tee gradle.log; exit ${PIPESTATUS[0]}
+      - name: Let the emulator use hardware speed
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Walk through the app on an emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          script: ./gradlew connectedDebugAndroidTest --stacktrace > device.log 2>&1; code=$?; mkdir -p shots; for f in $(adb shell ls /data/local/tmp | tr -d '\r' | grep symvora-); do adb pull /data/local/tmp/$f shots/; done; exit $code
+      - name: Save results for review
+        if: always()
+        run: |
+          mkdir -p /tmp/r && cp -r shots gradle.log device.log /tmp/r/ 2>/dev/null || true
+          cp app/build/reports/lint-results-debug.txt /tmp/r/ 2>/dev/null || true
+          cp app/build/outputs/androidTest-results/connected/debug/*.xml /tmp/r/ 2>/dev/null || true
+          cd /tmp/r && git init -q && git checkout -q -b ci-results && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "CI results" 
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" ci-results
+      - uses: actions/upload-artifact@v4
+        with:
+          name: symvora-debug-apk
+          path: app/build/outputs/apk/debug/app-debug.apk

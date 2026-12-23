@@ -1,0 +1,15 @@
+{
+  "emergency": [
+    { "label": "chest pain", "pattern": "chest (pain|pressure|tight|hurts?|heav)|(pain|pressure|tightness) in (my |the |his |her )?chest|heart attack" },
+    { "label": "trouble breathing", "pattern": "(can'?t|cannot|can not|unable to|hard to|hard time|difficulty|trouble|struggl\\w*( to)?) breath|short(ness)? of breath|not breathing|gasping|chok(ing|ed)|(lips|face) (are |is |turning |turned )*blue|blue lips" },
+    { "label": "signs of a stroke", "pattern": "face (is )?droop|slurr(ed|ing)|can'?t (speak|talk|move)|sudden(ly)? (confus|numb|weak|blind)|numb(ness)? (on|in) one side|one side of (my |the |his |her )?(body|face)|stroke" },
+    { "label": "fainting or not waking up", "pattern": "unconscious|passed out|faint(ed|ing)|won'?t wake|can'?t wake|unresponsive|seizure|convulsion|\\bfits?\\b.{0,12}(shak|jerk)" },
+    { "label": "heavy bleeding", "pattern": "(heavy|severe|uncontrolled|lots? of|won'?t stop|can'?t stop) bleed|bleeding (heavily|a lot|won'?t stop|that won'?t stop)|(cough|vomit|throw|puk)\\w*( up)? blood|blood in (my |the |his |her )?(vomit|stool|poop)|black (stool|poop)" },
+    { "label": "a severe allergic reaction", "pattern": "anaphyla|(throat|tongue|face|lips?) (is |are )?(swell|swollen|closing)|swollen (tongue|throat|face|lips?)" },
+    { "label": "a possible poisoning or overdose", "pattern": "overdos|poison(ed|ing)|swallowed (bleach|a battery|battery|chemical|pesticide)|snake ?bite|bitten by a snake" },
+    { "label": "signs of meningitis", "pattern": "(stiff neck.{0,80}(fever|headache|light))|((fever|headache).{0,80}stiff neck)|rash (that )?(does not|doesn'?t|won'?t) fade" },
+    { "label": "a warning sign in pregnancy", "pattern": "pregnan.{0,80}(bleed|severe|vision|swell|not moving)|(bleed|severe headache|severe pain|baby not moving).{0,80}pregnan" },
+    { "label": "the worst headache of your life", "pattern": "worst headache|thunderclap" }
+  ],
+  "crisis": "suicid|kill(ing)? (myself|himself|herself|themsel)|end(ing)? my life|want to die|wanna die|don'?t want to (live|be alive)|better off dead|self[- ]?harm|(hurt|harm|cut)(ting|ing)? myself (on purpose|again)|harm(ing)? myself"
+}
