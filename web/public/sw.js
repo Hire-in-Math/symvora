@@ -1,5 +1,5 @@
 // Keeps Symvora working without internet. The network is tried first, so updates show up straight away.
-const CACHE = "symvora-2"
+const CACHE = "symvora-3"
 const FILES = ["/", "/app.css", "/js/app.js", "/js/ui.js", "/js/icons.js", "/js/engine.js", "/data/guide.json", "/data/red-flags.json", "/privacy.html", "/icon.svg", "/icon-192.png", "/manifest.webmanifest",
   "/fonts/latin-400.woff2", "/fonts/latin-600.woff2", "/fonts/latin-800.woff2"]
 self.addEventListener("install", (e) => e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)).then(() => self.skipWaiting())))

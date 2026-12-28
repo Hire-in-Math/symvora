@@ -39,7 +39,7 @@ small{display:block;font-size:.88rem;color:var(--soft)}
 .phone{height:100dvh;overflow:hidden;position:relative;background:var(--wall)}
 #app,.screen{height:100%;position:relative}
 .screen{display:flex;flex-direction:column;background:var(--wall)}
-.scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column}
+.scroll{flex:1;min-height:0;overflow:hidden auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;overscroll-behavior:contain;display:flex;flex-direction:column}
 .page{width:100%;max-width:33rem;margin:0 auto;padding:1.4rem 1.2rem 2.2rem}
 .scroll:first-child>.page{padding-top:calc(1.4rem + env(safe-area-inset-top))}
 .forward>.scroll>*,.forward>.bar+.scroll{animation:in .22s ease-out}
@@ -109,7 +109,7 @@ small{display:block;font-size:.88rem;color:var(--soft)}
 .area.on{background:var(--stripe);color:#10302A}
 .area b{display:grid;place-items:center;min-width:1.35rem;height:1.35rem;border-radius:1rem;background:#10302A;color:#fff;font-size:.82rem}
 .area:active{transform:scale(.96)}
-.tray{background:var(--wall);padding:.9rem 1rem 1rem;border-top:5px solid var(--stripe);animation:up .2s ease-out;max-height:46%;overflow-y:auto}
+.tray{background:var(--wall);padding:.9rem 1rem 1rem;border-top:5px solid var(--stripe);animation:up .2s ease-out;max-height:46%;overflow:hidden auto;scrollbar-width:thin}
 .tray+.tabs{border-top:0}
 .tray>*{max-width:31rem;margin-inline:auto}
 .picked{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:.8rem}
@@ -122,7 +122,7 @@ small{display:block;font-size:.88rem;color:var(--soft)}
 /* sheets */
 .sheet-wrap{position:absolute;inset:0;z-index:5;display:flex;align-items:flex-end;justify-content:center}
 .shade{position:absolute;inset:0;background:rgb(5 22 18/.55)}
-.sheet{position:relative;width:100%;max-width:33rem;max-height:88%;overflow-y:auto;background:var(--wall);border-radius:1.4rem 1.4rem 0 0;padding:1.5rem 1.2rem calc(1.1rem + env(safe-area-inset-bottom));animation:up .22s ease-out;display:flex;flex-direction:column;gap:.75rem}
+.sheet{position:relative;width:100%;max-width:33rem;max-height:88%;overflow:hidden auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent;background:var(--wall);border-radius:1.4rem 1.4rem 0 0;padding:1.5rem 1.2rem calc(1.1rem + env(safe-area-inset-bottom));animation:up .22s ease-out;display:flex;flex-direction:column;gap:.75rem}
 .sheet>*{flex:none}
 .sheet h2{font-size:1.35rem}
 .field{display:flex;align-items:center;gap:.6rem;background:var(--chalk);border:2px solid var(--line);border-radius:2rem;padding-left:1rem}
