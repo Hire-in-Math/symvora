@@ -1,20 +1,20 @@
 import OpenAI from "openai"
 import { getStore } from "@netlify/blobs"
 import { BadRequest, SYSTEM_PROMPT, readAnswer, readRequest, userMessage } from "../../lib/check.mjs"
+import { isCrisis } from "../../public/js/engine.js"
 import flags from "../../public/data/red-flags.json" with { type: "json" }
 
 // A public endpoint that costs money per call, so it stops for the day at this many checks.
 const DAILY_LIMIT = 150
-const crisis = new RegExp(flags.crisis, "i")
 
 const fail = (status, error) => Response.json({ error }, { status, headers: { "cache-control": "no-store" } })
 
 /** The key only ever lives on the server: your own DeepSeek key if set, otherwise Netlify's AI Gateway. */
 function connect() {
   const key = Netlify.env.get("DEEPSEEK_API_KEY")
-  const options = { timeout: 45_000, maxRetries: 1 }
+  const options = { timeout: 25_000, maxRetries: 1 } // Two tries still fit in Netlify's 60-second limit.
   if (key) {
-    return { client: new OpenAI({ ...options, apiKey: key, baseURL: "https://api.deepseek.com" }), model: "deepseek-v4-flash" }
+    return { client: new OpenAI({ ...options, apiKey: key, baseURL: "https://api.deepseek.com" }), model: "deepseek-flash" }
   }
   if (Netlify.env.get("OPENAI_BASE_URL")) {
     return { client: new OpenAI(options), model: "deepseek/deepseek-v4-flash-0731" }
@@ -32,6 +32,9 @@ async function underDailyLimit() {
 }
 
 export default async (req) => {
+  // Lets the apps know whether to offer AI answers at all.
+  if (req.method === "GET") return Response.json({ ai: Boolean(connect()) }, { headers: { "cache-control": "no-store" } })
+
   let input
   try {
     input = readRequest(await req.json())
@@ -39,10 +42,10 @@ export default async (req) => {
     return fail(400, e instanceof BadRequest ? e.message : "That request could not be read.")
   }
   // The apps show crisis support themselves and never send these. This is the backstop.
-  if (crisis.test(input.symptoms.replaceAll("\u2019", "'"))) return Response.json({ crisis: true })
+  if (isCrisis(flags, input.symptoms)) return Response.json({ crisis: true })
 
   const ai = connect()
-  if (!ai) return fail(503, "Symptom checks are not switched on yet.")
+  if (!ai) return fail(503, "AI answers are not switched on.")
 
   try {
     if (!(await underDailyLimit())) return fail(429, "Symvora has reached its limit for today. Try again tomorrow.")
@@ -66,6 +69,6 @@ export default async (req) => {
 
 export const config = {
   path: "/api/check",
-  method: "POST",
-  rateLimit: { windowLimit: 8, windowSize: 60, aggregateBy: ["ip", "domain"] },
+  method: ["GET", "POST"],
+  rateLimit: { windowLimit: 20, windowSize: 60, aggregateBy: ["ip", "domain"] },
 }

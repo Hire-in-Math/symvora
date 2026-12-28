@@ -17,10 +17,9 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.ExperimentalLayoutApi
-import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -38,106 +37,122 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.geometry.RoundRect
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.PathOperation
 import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.symvora.app.R
 import com.symvora.app.Tab
+import com.symvora.app.data.Choice
 import com.symvora.app.data.Urgency
 import com.symvora.app.ui.theme.LocalPaint
 import com.symvora.app.ui.theme.Type
 
 private val Edge = 22.dp
-private val Rounded = RoundedCornerShape(10.dp)
+private val MaxWidth = 560.dp
+val Rounded = RoundedCornerShape(12.dp)
+val Card = RoundedCornerShape(14.dp)
 
 /** True while the keyboard is open. */
 private val LocalTyping = compositionLocalOf { false }
 
-/** The pale wall, which scrolls, above the painted band, which stays put. */
+/** A screen: something fixed on top, a page that scrolls, and a painted band that stays put. */
 @Composable
-fun Wall(band: @Composable ColumnScope.() -> Unit, content: @Composable ColumnScope.() -> Unit) {
+fun Page(
+    band: @Composable ColumnScope.() -> Unit,
+    top: (@Composable () -> Unit)? = null,
+    header: (@Composable () -> Unit)? = null,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    Frame(band) {
+        val clear = if (header == null) Modifier.statusBarsPadding() else Modifier
+        Column(Modifier.fillMaxSize().then(clear)) {
+            top?.invoke()
+            Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
+                header?.invoke()
+                Column(
+                    Modifier.widthIn(max = MaxWidth).fillMaxWidth().padding(start = Edge, end = Edge, top = if (top == null) 24.dp else 12.dp, bottom = 34.dp),
+                    content = content,
+                )
+            }
+        }
+    }
+}
+
+/** The painted band at the bottom, with whatever goes above it. */
+@Composable
+fun Frame(band: @Composable ColumnScope.() -> Unit, content: @Composable () -> Unit) {
     val paint = LocalPaint.current
     BoxWithConstraints(Modifier.fillMaxSize().background(paint.wall).imePadding()) {
         // Some phones report the keyboard and others just shrink the window. Losing height covers both.
         val typing = maxHeight < (LocalConfiguration.current.screenHeightDp * 0.8f).dp
-        CompositionLocalProvider(LocalTyping provides typing) { WallContent(band, content) }
+        CompositionLocalProvider(LocalTyping provides typing) {
+            Column(Modifier.fillMaxSize()) {
+                Box(Modifier.weight(1f).fillMaxWidth()) { content() }
+                Stripe()
+                Box(Modifier.fillMaxWidth().background(paint.paint).navigationBarsPadding(), contentAlignment = Alignment.TopCenter) {
+                    Column(Modifier.widthIn(max = MaxWidth).fillMaxWidth().padding(horizontal = 12.dp), content = band)
+                }
+            }
+        }
     }
 }
 
 @Composable
-private fun WallContent(band: @Composable ColumnScope.() -> Unit, content: @Composable ColumnScope.() -> Unit) {
-    val paint = LocalPaint.current
-    Column(Modifier.fillMaxSize()) {
-        Box(Modifier.weight(1f).fillMaxWidth().statusBarsPadding(), contentAlignment = Alignment.TopCenter) {
-            Column(
-                Modifier
-                    .widthIn(max = 560.dp)
-                    .fillMaxWidth()
-                    .verticalScroll(rememberScrollState())
-                    .padding(start = Edge, end = Edge, top = 26.dp, bottom = 32.dp),
-                content = content,
-            )
-        }
-        Box(Modifier.fillMaxWidth().height(5.dp).background(paint.stripe))
-        Box(Modifier.fillMaxWidth().background(paint.paint).navigationBarsPadding(), contentAlignment = Alignment.TopCenter) {
-            Column(Modifier.widthIn(max = 560.dp).fillMaxWidth().padding(horizontal = Edge), content = band)
-        }
-    }
-}
+fun Stripe() = Box(Modifier.fillMaxWidth().height(5.dp).background(LocalPaint.current.stripe))
 
 @Composable
 fun TabBar(current: Tab, onOpen: (Tab) -> Unit) {
     // While typing, the keyboard needs the room more than the tabs do.
-    if (LocalTyping.current) {
-        Spacer(Modifier.height(12.dp))
-        return
-    }
+    if (LocalTyping.current) return Spacer(Modifier.height(8.dp))
     Row(Modifier.fillMaxWidth().padding(vertical = 6.dp).selectableGroup()) {
-        TabItem(R.drawable.ic_check, "Check", current == Tab.Check, Modifier.weight(1f)) { onOpen(Tab.Check) }
-        TabItem(R.drawable.ic_history, "History", current == Tab.History, Modifier.weight(1f)) { onOpen(Tab.History) }
-        TabItem(R.drawable.ic_settings, "Settings", current == Tab.Settings, Modifier.weight(1f)) { onOpen(Tab.Settings) }
+        TabItem(R.drawable.ic_check, "Check", current == Tab.Check) { onOpen(Tab.Check) }
+        TabItem(R.drawable.ic_book, "Guides", current == Tab.Guides) { onOpen(Tab.Guides) }
+        TabItem(R.drawable.ic_history, "History", current == Tab.History) { onOpen(Tab.History) }
+        TabItem(R.drawable.ic_settings, "Settings", current == Tab.Settings) { onOpen(Tab.Settings) }
     }
 }
 
 @Composable
-private fun TabItem(@DrawableRes icon: Int, label: String, selected: Boolean, modifier: Modifier, onClick: () -> Unit) {
+private fun RowScope.TabItem(@DrawableRes icon: Int, label: String, selected: Boolean, onClick: () -> Unit) {
     val paint = LocalPaint.current
     val color = if (selected) paint.onPaint else paint.onPaintSoft
     Column(
-        modifier.clip(Rounded).selectable(selected, role = Role.Tab, onClick = onClick).heightIn(min = 56.dp).padding(vertical = 6.dp),
+        Modifier.weight(1f).clip(Rounded).background(if (selected) paint.paintDeep else Color.Transparent)
+            .selectable(selected, role = Role.Tab, onClick = onClick).heightIn(min = 58.dp).padding(vertical = 7.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(3.dp, Alignment.CenterVertically),
     ) {
@@ -146,33 +161,56 @@ private fun TabItem(@DrawableRes icon: Int, label: String, selected: Boolean, mo
     }
 }
 
-/** The one main action, white on the painted band. */
+/** Back arrow, how far along the check is, and a way out. */
 @Composable
-fun BandButton(label: String, enabled: Boolean = true, onClick: () -> Unit) {
+fun TopBar(step: Int?, onBack: () -> Unit, onCancel: () -> Unit = {}) {
     val paint = LocalPaint.current
-    Box(
-        Modifier
-            .fillMaxWidth()
-            .padding(top = 16.dp)
-            .clip(Rounded)
-            .background(if (enabled) Color.White else paint.paintDeep)
-            .clickable(enabled = enabled, role = Role.Button, onClick = onClick)
-            .heightIn(min = 58.dp)
-            .padding(horizontal = 16.dp, vertical = 12.dp),
-        contentAlignment = Alignment.Center,
-    ) {
-        Text(label, style = Type.button, color = if (enabled) Color(0xFF184A41) else paint.onPaintSoft, textAlign = TextAlign.Center)
+    Row(Modifier.fillMaxWidth().padding(horizontal = 10.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+        RoundButton(R.drawable.ic_back, "Back", paint.ink, onClick = onBack)
+        if (step != null) {
+            Row(Modifier.weight(1f).padding(horizontal = 12.dp).semantics { contentDescription = "Step $step of 3" }, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                repeat(3) { Box(Modifier.weight(1f).height(8.dp).clip(CircleShape).background(if (it < step) paint.mark else paint.rule)) }
+            }
+            Box(Modifier.clip(Rounded).clickable(role = Role.Button, onClick = onCancel).heightIn(min = 48.dp).padding(horizontal = 10.dp), contentAlignment = Alignment.Center) {
+                Text("Cancel", style = Type.strong, color = paint.ink)
+            }
+        }
     }
 }
 
 @Composable
-fun Title(text: String, style: androidx.compose.ui.text.TextStyle = Type.title) {
-    Text(text, Modifier.semantics { heading() }, style = style, color = LocalPaint.current.ink)
+fun RoundButton(@DrawableRes icon: Int, label: String, tint: Color, modifier: Modifier = Modifier, onClick: () -> Unit) {
+    IconButton(onClick, modifier.size(48.dp)) { Icon(painterResource(icon), label, Modifier.size(25.dp), tint = tint) }
+}
+
+/** The one main action, white on the painted band. */
+@Composable
+fun BandButton(label: String, enabled: Boolean = true, onClick: () -> Unit) {
+    val paint = LocalPaint.current
+    Box(Modifier.padding(start = 10.dp, end = 10.dp, top = 16.dp, bottom = 16.dp)) {
+        BigButton(label, if (enabled) Color.White else paint.paintDeep, if (enabled) Color(0xFF17483F) else paint.onPaintSoft, enabled, onClick)
+    }
+}
+
+@Composable
+fun BigButton(label: String, color: Color = LocalPaint.current.paint, text: Color = Color.White, enabled: Boolean = true, onClick: () -> Unit) {
+    Box(
+        Modifier.fillMaxWidth().clip(Rounded).background(color).clickable(enabled = enabled, role = Role.Button, onClick = onClick)
+            .heightIn(min = 58.dp).padding(horizontal = 16.dp, vertical = 12.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(label, style = Type.button, color = text, textAlign = TextAlign.Center)
+    }
+}
+
+@Composable
+fun Title(text: String, style: TextStyle = Type.title, color: Color = LocalPaint.current.ink) {
+    Text(text, Modifier.semantics { heading() }, style = style, color = color)
 }
 
 @Composable
 fun Heading(text: String, modifier: Modifier = Modifier) {
-    Text(text, modifier.padding(top = 30.dp, bottom = 8.dp).semantics { heading() }, style = Type.heading, color = LocalPaint.current.ink)
+    Text(text, modifier.padding(top = 32.dp, bottom = 8.dp).semantics { heading() }, style = Type.heading, color = LocalPaint.current.ink)
 }
 
 @Composable
@@ -185,25 +223,60 @@ fun Rule() {
     Box(Modifier.fillMaxWidth().height(2.dp).background(LocalPaint.current.rule))
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun Chips(options: List<String>, chosen: Set<String>, onChange: (Set<String>) -> Unit) {
+fun Tick(on: Boolean, round: Boolean = false) {
     val paint = LocalPaint.current
-    val shape = RoundedCornerShape(50)
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(9.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
-        options.forEach { name ->
-            val on = name in chosen
-            Box(
-                Modifier
-                    .clip(shape)
-                    .background(if (on) paint.ink else Color.Transparent)
-                    .border(2.dp, if (on) paint.ink else paint.line, shape)
-                    .toggleable(on, role = Role.Checkbox) { onChange(if (on) chosen - name else chosen + name) }
-                    .heightIn(min = 48.dp)
-                    .padding(horizontal = 17.dp, vertical = 8.dp),
-                contentAlignment = Alignment.Center,
+    val shape = if (round) CircleShape else RoundedCornerShape(8.dp)
+    Box(
+        Modifier.size(29.dp).clip(shape).background(if (on) paint.mark else paint.chalk).border(2.dp, if (on) paint.mark else paint.line, shape),
+        contentAlignment = Alignment.Center,
+    ) {
+        if (on) Icon(painterResource(R.drawable.ic_tick), null, Modifier.size(18.dp), tint = paint.onMark)
+    }
+}
+
+/** Big tappable cards. With [many], any number can be on. */
+@Composable
+fun Options(options: List<Choice>, chosen: List<String>, many: Boolean = false, onTap: (String) -> Unit) {
+    val paint = LocalPaint.current
+    Column(Modifier.padding(top = 16.dp).then(if (many) Modifier else Modifier.selectableGroup()), verticalArrangement = Arrangement.spacedBy(9.dp)) {
+        options.forEach { option ->
+            val on = option.id in chosen
+            val tap = if (many) Modifier.toggleable(on, role = Role.Checkbox) { onTap(option.id) } else Modifier.selectable(on, role = Role.RadioButton) { onTap(option.id) }
+            Row(
+                Modifier.fillMaxWidth().clip(Card).background(if (on) paint.pick else paint.chalk).border(2.dp, if (on) paint.mark else paint.rule, Card)
+                    .then(tap).heightIn(min = 60.dp).padding(horizontal = 16.dp, vertical = 12.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(14.dp),
             ) {
-                Text(name, style = Type.strong, color = if (on) paint.wall else paint.ink)
+                Tick(on, round = !many)
+                Column {
+                    Text(option.name, style = Type.strong, color = paint.ink)
+                    option.hint?.let { Text(it, style = Type.small, color = paint.soft) }
+                }
+            }
+        }
+    }
+}
+
+/** A line in a list, with a divider above it. */
+@Composable
+fun ListRow(label: String, modifier: Modifier = Modifier, color: Color = LocalPaint.current.ink, start: (@Composable () -> Unit)? = null, end: (@Composable () -> Unit)? = null) {
+    Rule()
+    Row(modifier.fillMaxWidth().heightIn(min = 58.dp).padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+        start?.invoke()
+        Text(label, Modifier.weight(1f), style = Type.strong, color = color)
+        end?.invoke()
+    }
+}
+
+@Composable
+fun Bullets(items: List<String>, dot: Color) {
+    Column(Modifier.padding(top = 4.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
+        items.forEach {
+            Row {
+                Box(Modifier.padding(top = 8.dp, end = 13.dp).size(9.dp).background(dot, CircleShape))
+                Text(it, style = Type.body, color = LocalPaint.current.ink)
             }
         }
     }
@@ -258,7 +331,7 @@ fun EmergencyNote(signs: List<String>) {
         Text(
             buildAnnotatedString {
                 withStyle(SpanStyle(color = paint.danger, fontWeight = FontWeight.ExtraBold)) { append("This can be an emergency: ") }
-                append("${signs.joinToString(", ")}. If it's happening now, call your local emergency number or go to the nearest hospital. Don't wait for an answer here.")
+                append("${signs.joinToString(", ")}. If it's happening now, call your local emergency number or go to the nearest hospital.")
             },
             Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
             style = Type.body,
@@ -267,59 +340,44 @@ fun EmergencyNote(signs: List<String>) {
     }
 }
 
-/** Shows how soon to get care. With no [urgency] it rises and falls while an answer is on its way. */
+/** Shows how soon to get care, in white on a header of [color]. With no [urgency] it rises and falls while the AI answers. */
 @Composable
-fun Thermometer(urgency: Urgency?) {
-    val paint = LocalPaint.current
-    val color = urgency?.let(paint::of) ?: paint.of(Urgency.SelfCare)
+fun Thermometer(urgency: Urgency?, color: Color, labels: List<String>) {
     val level: Float
     if (urgency == null) {
         val wave by rememberInfiniteTransition(label = "waiting").animateFloat(
-            0.1f, 1f, infiniteRepeatable(tween(1800, easing = FastOutSlowInEasing), RepeatMode.Reverse), label = "level",
+            0.1f, 1f, infiniteRepeatable(tween(1700, easing = FastOutSlowInEasing), RepeatMode.Reverse), label = "level",
         )
         level = wave
     } else {
         val rise = remember(urgency) { Animatable(0.05f) }
-        LaunchedEffect(urgency) { rise.animateTo(urgency.fill, tween(900, easing = FastOutSlowInEasing)) }
+        LaunchedEffect(urgency) { rise.animateTo(urgency.fill, tween(1000, easing = FastOutSlowInEasing)) }
         level = rise.value
     }
     Column(Modifier.clearAndSetSemantics {}) {
-        Canvas(Modifier.fillMaxWidth().height(54.dp)) {
-            val line = 3.dp.toPx()
-            val r = size.height / 2 - line
+        Canvas(Modifier.fillMaxWidth().height(50.dp)) {
             val mid = size.height / 2
-            val bulb = Offset(r + line, mid)
+            val bulb = Offset(mid, mid)
             val tube = 14.dp.toPx()
-            val start = bulb.x + r
-            val end = size.width - line - tube / 2
-            val glass = Path().apply {
-                op(
-                    Path().apply { addOval(Rect(bulb, r)) },
-                    Path().apply { addRoundRect(RoundRect(bulb.x, mid - tube, size.width - line, mid + tube, CornerRadius(tube))) },
-                    PathOperation.Union,
-                )
-            }
-            drawPath(glass, paint.chalk)
-            drawPath(glass, paint.ink, style = Stroke(line))
+            val start = mid * 2
+            val end = size.width - tube / 2
+            drawCircle(Color.White, mid, bulb)
+            drawRoundRect(Color.White, Offset(mid, mid - tube), Size(size.width - mid, tube * 2), CornerRadius(tube))
             Urgency.entries.forEach {
-                val x = start + (end - start) * it.fill - 2.dp.toPx()
-                drawLine(paint.ink, Offset(x, mid - tube - 4.dp.toPx()), Offset(x, mid - tube + 5.dp.toPx()), 2.5.dp.toPx(), StrokeCap.Round)
+                val x = start + (end - start) * it.fill - 6.dp.toPx()
+                drawLine(color, Offset(x, mid - tube), Offset(x, mid - tube + 5.dp.toPx()), 3.dp.toPx())
             }
-            drawCircle(color, r * 0.58f, bulb)
-            drawLine(color, bulb, Offset(start + (end - start) * level - 6.dp.toPx(), mid), 10.dp.toPx(), StrokeCap.Round)
+            drawCircle(color, mid * 0.58f, bulb)
+            drawLine(color, bulb, Offset(start + (end - start) * level - 10.dp.toPx(), mid), 11.dp.toPx(), StrokeCap.Round)
         }
         if (urgency != null) {
-            Row(Modifier.fillMaxWidth().padding(start = 46.dp, top = 4.dp)) {
-                Urgency.entries.forEach {
+            Row(Modifier.fillMaxWidth().padding(start = 46.dp, top = 6.dp)) {
+                Urgency.entries.forEachIndexed { i, it ->
                     val on = it == urgency
                     Text(
-                        it.short,
-                        Modifier.weight(1f),
-                        style = Type.small,
-                        color = if (on) color else paint.soft,
+                        labels[i], Modifier.weight(1f), style = Type.small, color = Color.White, textAlign = TextAlign.End, maxLines = 1,
                         fontWeight = if (on) FontWeight.ExtraBold else FontWeight.Normal,
-                        textAlign = TextAlign.End,
-                        maxLines = 1,
+                        textDecoration = if (on) TextDecoration.Underline else null,
                     )
                 }
             }

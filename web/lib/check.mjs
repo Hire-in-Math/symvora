@@ -1,9 +1,17 @@
 // Pure logic for a symptom check. No network here, so it can be tested directly.
 
 export const URGENCY = ["emergency", "urgent", "routine", "self_care"]
-const AGES = { baby: "a baby under 1", child: "a child aged 1 to 12", teen: "a teenager", adult: "an adult", older: "an adult over 65" }
-const DURATIONS = { today: "started today", days: "a few days", week: "a week or more" }
+const AGES = {
+  newborn: "a baby under 3 months", baby: "a baby aged 3 to 12 months", child: "a child aged 1 to 12",
+  teen: "a teenager", adult: "an adult", older: "an adult over 65",
+}
+const DURATIONS = {
+  d1: "since today or yesterday", d4: "2 to 4 days", d7: "5 to 7 days", w3: "1 to 3 weeks", long: "more than 3 weeks",
+  // Sent by version 1.1 of the Android app.
+  today: "started today", days: "a few days", week: "a week or more",
+}
 const SEVERITIES = { mild: "mild", moderate: "moderate", severe: "severe" }
+const EXTRAS = { pregnant: "pregnant", immune: "weakened immune system", longterm: "a long-term illness" }
 export const MAX_SYMPTOMS = 1000
 
 export const SYSTEM_PROMPT = `You help people with limited access to a doctor understand their symptoms. You give general health information. You are not a doctor and you never diagnose.
@@ -43,12 +51,14 @@ export function readRequest(body) {
     age: Object.hasOwn(AGES, body.age ?? "") ? body.age : null,
     duration: Object.hasOwn(DURATIONS, body.duration ?? "") ? body.duration : null,
     severity: Object.hasOwn(SEVERITIES, body.severity ?? "") ? body.severity : null,
+    extras: Array.isArray(body.extras) ? Object.keys(EXTRAS).filter((k) => body.extras.includes(k)) : [],
   }
 }
 
-export function userMessage({ symptoms, age, duration, severity }) {
+export function userMessage({ symptoms, age, duration, severity, extras = [] }) {
   const lines = []
   if (age) lines.push(`Patient: ${AGES[age]}`)
+  if (extras.length) lines.push(`Also: ${extras.map((k) => EXTRAS[k]).join(", ")}`)
   if (duration) lines.push(`How long: ${DURATIONS[duration]}`)
   if (severity) lines.push(`How bad: ${SEVERITIES[severity]}`)
   lines.push(`Description: ${symptoms}`)

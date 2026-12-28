@@ -4,18 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Symvora</title>
-<meta name="description" content="Describe your symptoms and see what it could be, how urgent it is and what to do next.">
+<meta name="description" content="Tap where it hurts, answer a few questions, and see how soon to get care and what to do now.">
 <meta name="theme-color" content="#1F5D52">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Symvora">
+<meta property="og:title" content="Symvora">
+<meta property="og:description" content="A symptom checker for people who can't easily see a doctor.">
+<meta property="og:image" content="https://symvora.netlify.app/icon-512.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icon-180.png">
 <link rel="preload" href="/fonts/latin-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/app.css">
-<script type="module" src="/app.js"></script>
+<script type="module" src="/js/app.js"></script>
 </head>
-<body>
-<div id="app"></div>
-<noscript><p class="noscript">Symvora needs JavaScript turned on to work.</p></noscript>
+<body class="stage">
+<aside class="about">
+<img src="/icon.svg" alt="" width="72" height="72">
+<h2>Symvora</h2>
+<p>A symptom checker for people who can't easily see a doctor. This is the working app, so tap around.</p>
+<div class="scan"><img src="/qr.svg" alt="QR code for symvora.netlify.app" width="132" height="132"><p>Scan to open it on your phone.</p></div>
+<p><a href="https://github.com/Hire-in-Math/symvora">See the code on GitHub</a></p>
+</aside>
+<div class="phone"><div id="app"></div></div>
+<noscript><p>Symvora needs JavaScript turned on to work.</p></noscript>
 </body>
 </html>

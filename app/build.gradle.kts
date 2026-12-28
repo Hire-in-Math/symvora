@@ -12,8 +12,8 @@ android {
         applicationId = "com.symvora.app"
         minSdk = 24
         targetSdk = 36
-        versionCode = 3
-        versionName = "1.1"
+        versionCode = 4
+        versionName = "2.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         // The server that holds the AI key. The key itself must never be in the app.
         buildConfigField("String", "SERVER", "\"https://symvora.netlify.app\"")

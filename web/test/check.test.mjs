@@ -1,10 +1,6 @@
 import test from "node:test"
 import assert from "node:assert/strict"
-import { readFileSync } from "node:fs"
 import { BadRequest, readAnswer, readRequest, userMessage } from "../lib/check.mjs"
-
-const flags = JSON.parse(readFileSync(new URL("../public/data/red-flags.json", import.meta.url)))
-const hits = (s) => flags.emergency.filter((f) => new RegExp(f.pattern, "i").test(s)).map((f) => f.label)
 
 test("rejects empty and oversized descriptions", () => {
   assert.throws(() => readRequest({ symptoms: "  " }), BadRequest)
@@ -28,18 +24,7 @@ test("refuses answers without a valid urgency", () => {
   assert.throws(() => readAnswer("Sorry, no."))
 })
 
-test("spots emergencies", () => {
-  for (const s of ["I have chest pain", "my dad can't breathe", "shortness of breath since morning", "she fainted twice", "coughing up blood", "my tongue is swollen", "snake bite on foot", "slurred speech", "fever and a stiff neck", "pregnant and bleeding"])
-    assert.ok(hits(s).length, s)
-})
-
-test("stays quiet for everyday symptoms", () => {
-  for (const s of ["runny nose and a mild cough", "headache since yesterday", "stomach pain after eating", "sore throat, tired", "itchy rash on my arm", "my shoes don't fit and my feet hurt"])
-    assert.deepEqual(hits(s), [], s)
-})
-
-test("spots a crisis", () => {
-  const c = new RegExp(flags.crisis, "i")
-  assert.ok(c.test("I want to die"))
-  assert.ok(!c.test("I cut myself cooking"))
+test("passes the new choices on to the AI", () => {
+  const r = readRequest({ symptoms: "cough", age: "newborn", duration: "w3", extras: ["longterm", "nope"] })
+  assert.equal(userMessage(r), "Patient: a baby under 3 months\nAlso: a long-term illness\nHow long: 1 to 3 weeks\nDescription: cough")
 })

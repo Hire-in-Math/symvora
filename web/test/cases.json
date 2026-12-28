@@ -1,0 +1,1697 @@
+[
+ {
+  "name": "cold",
+  "input": {
+   "age": "adult",
+   "symptoms": [
+    "runny_nose",
+    "sore_throat"
+   ],
+   "extras": [],
+   "signs": [],
+   "flagged": [],
+   "duration": "d1",
+   "severity": "mild"
+  },
+  "output": {
+   "urgency": "self_care",
+   "headline": "You can usually look after this at home.",
+   "because": [],
+   "causes": [
+    {
+     "name": "Common cold",
+     "why": "A runny nose, sore throat and cough together are the usual pattern."
+    },
+    {
+     "name": "COVID-19",
+     "why": "It can feel like a cold or flu, with a cough, fever or sore throat."
+    },
+    {
+     "name": "Allergies",
+     "why": "Pollen, dust or pets can cause sneezing, itchy eyes or a cough without a fever."
+    }
+   ],
+   "steps": [
+    "Gargle with warm salty water.",
+    "Rest, and take it easy until you feel better.",
+    "Drink plenty of fluids. Pale yellow pee means you're getting enough.",
+    "Eat cool or soft foods.",
+    "Sneeze into a tissue and throw it away.",
+    "A common pain reliever like paracetamol (acetaminophen) can help. Follow the label."
+   ],
+   "watch": [
+    "A very high fever, or feeling hot and shivery",
+    "Symptoms suddenly get worse",
+    "Peeing less than usual",
+    "A high fever that lasts"
+   ],
+   "sources": [
+    {
+     "name": "NHS: Sore throat",
+     "url": "https://www.nhs.uk/symptoms/sore-throat/"
+    }
+   ]
+  }
+ },
+ {
+  "name": "adult fever for a day",
+  "input": {
+   "age": "adult",
+   "symptoms": [
+    "fever"
+   ],
+   "extras": [],
+   "signs": [],
+   "flagged": [],
+   "duration": "d1",
+   "severity": "mild"
+  },
+  "output": {
+   "urgency": "self_care",
+   "headline": "You can usually look after this at home.",
+   "because": [],
+   "causes": [
+    {
+     "name": "Another infection",
+     "why": "A fever is the body's normal way of fighting an infection."
+    }
+   ],
+   "steps": [
+    "Drink plenty of fluids. Pale yellow pee means you're getting enough.",
+    "If the fever is uncomfortable, paracetamol (acetaminophen) can help. Follow the label.",
+    "Keep the room comfortable and wear light clothes.",
+    "Stay home and away from others while you have a fever."
+   ],
+   "watch": [
+    "Fever that lasts 5 days or more",
+    "It gets worse, or doesn't improve with care at home",
+    "A rash as well as the fever"
+   ],
+   "sources": [
+    {
+     "name": "NHS: Fever in adults",
+     "url": "https://www.nhs.uk/symptoms/fever-in-adults/"
+    }
+   ]
+  }
+ },
+ {
+  "name": "newborn fever",
+  "input": {
+   "age": "newborn",
+   "symptoms": [
+    "fever"
+   ],
+   "extras": [],
+   "signs": [],
+   "flagged": [],
+   "duration": "d1",
+   "severity": "mild"
+  },
+  "output": {
+   "urgency": "emergency",
+   "headline": "Get emergency help now.",
+   "because": [
+    "A fever in a baby under 3 months can be serious."
+   ],
+   "causes": [
+    {
+     "name": "Another infection",
+     "why": "A fever is the body's normal way of fighting an infection."
+    }
+   ],
+   "steps": [
+    "Call your local emergency number, or have someone take you to the nearest hospital now.",
+    "Don't drive yourself.",
+    "Bring any medicines you take."
+   ],
+   "watch": [],
+   "sources": [
+    {
+     "name": "NHS: Fever in adults",
+     "url": "https://www.nhs.uk/symptoms/fever-in-adults/"
+    }
+   ]
+  }
+ },
+ {
+  "name": "newborn with a cold",
+  "input": {
+   "age": "newborn",
+   "symptoms": [
+    "runny_nose"
+   ],
+   "extras": [],
+   "signs": [],
+   "flagged": [],
+   "duration": "d1",
+   "severity": "mild"
+  },
+  "output": {
+   "urgency": "urgent",
+   "headline": "See a doctor or health worker within a day.",
+   "because": [
+    "Babies under 3 months can get sick quickly."
+   ],
+   "causes": [
+    {
+     "name": "Common cold",
+     "why": "A runny nose, sore throat and cough together are the usual pattern."
+    },
+    {
+     "name": "Allergies",
+     "why": "Pollen, dust or pets can cause sneezing, itchy eyes or a cough without a fever."
+    }
+   ],
+   "steps": [
+    "See a doctor, clinic or health worker today or tomorrow. Bring any medicines you take.",
+    "Rest, and take it easy until you feel better.",
+    "Keep breast or bottle feeding. Offer smaller feeds more often.",
+    "Sneeze into a tissue and throw it away.",
+    "Wash your hands often so others don't catch it."
+   ],
+   "watch": [
+    "Struggling to breathe, or too breathless to talk",
+    "Chest pain or pressure",
+    "Confused, very drowsy or hard to wake",
+    "Blue, grey or very pale lips, tongue or skin"
+   ],
+   "sources": []
+  }
+ },
+ {
+  "name": "baby with diarrhea",
+  "input": {
+   "age": "baby",
+   "symptoms": [
+    "diarrhea"
+   ],
+   "extras": [],
+   "signs": [],
+   "flagged": [],
+   "duration": "d1",
+   "severity": "mild"
+  },
+  "output": {
+   "urgency": "urgent",
+   "headline": "See a doctor or health worker within a day.",
+   "because": [
+    "Babies lose fluids fast, so this should be checked soon."
+   ],
+   "causes": [
+    {
+     "name": "Stomach bug",
+     "why": "Vomiting and diarrhea are most often caused by a virus."
+    },
+    {
+     "name": "Food poisoning",
+     "why": "It can start hours or days after eating food that has gone bad."
+    }
+   ],
+   "steps": [
+    "See a doctor, clinic or health worker today or tomorrow. Bring any medicines you take.",
+    "Keep breast or bottle feeding. Offer smaller feeds more often.",
+    "Don't give medicine that stops diarrhea to a child.",
+    "Eat when you feel able. Leave out fatty and spicy food.",
+    "Wash your hands often so others don't catch it."
+   ],
+   "watch": [
+    "Struggling to breathe, or too breathless to talk",
+    "Chest pain or pressure",
+    "Confused, very drowsy or hard to wake",
+    "Blue, grey or very pale lips, tongue or skin"
+   ],
+   "sources": [
+    {
+     "name": "NHS: Diarrhoea and vomiting",
+     "url": "https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/"
+    }
+   ]
+  }
+ },
+ {
+  "name": "fever for a week",
+  "input": {
+   "age": "adult",
+   "symptoms": [
+    "fever"
+   ],
+   "extras": [],
+   "signs": [],
+   "flagged": [],
+   "duration": "d7",
+   "severity": "mild"
+  },
+  "output": {
+   "urgency": "urgent",
+   "headline": "See a doctor or health worker within a day.",
+   "because": [
+    "A fever that lasts 5 days or more should be checked."
+   ],
+   "causes": [
+    {
+     "name": "Another infection",
+     "why": "A fever is the body's normal way of fighting an infection."
+    }
+   ],
+   "steps": [
+    "See a doctor, clinic or health worker today or tomorrow. Bring any medicines you take.",
+    "Drink plenty of fluids. Pale yellow pee means you're getting enough.",
+    "If the fever is uncomfortable, paracetamol (acetaminophen) can help. Follow the label.",
+    "Keep the room comfortable and wear light clothes.",
+    "Stay home and away from others while you have a fever."
+   ],
+   "watch": [
+    "Struggling to breathe, or too breathless to talk",
+    "Chest pain or pressure",
+    "Confused, very drowsy or hard to wake",
+    "Blue, grey or very pale lips, tongue or skin"
+   ],
+   "sources": [
+    {
+     "name": "NHS: Fever in adults",
+     "url": "https://www.nhs.uk/symptoms/fever-in-adults/"
+    }
+   ]
+  }
+ },
+ {
+  "name": "fever where malaria is found",
+  "input": {
+   "age": "adult",
+   "symptoms": [
+    "fever"
+   ],
+   "extras": [],
+   "signs": [
+    "mosquito"
+   ],
+   "flagged": [],
+   "duration": "d1",
+   "severity": "mild"
+  },
+  "output": {
+   "urgency": "urgent",
+   "headline": "See a doctor or health worker within a day.",
+   "because": [
+    "Lives in, or has just visited, a place with malaria or dengue."
+   ],
+   "causes": [
+    {
+     "name": "Malaria or dengue",
+     "why": "Both are spread by mosquitoes and start with a fever. A quick test can tell."
+    },
+    {
+     "name": "Another infection",
+     "why": "A fever is the body's normal way of fighting an infection."
+    }
+   ],
+   "steps": [
+    "See a doctor, clinic or health worker today or tomorrow. Bring any medicines you take.",
+    "Ask for a malaria test today. Malaria can become dangerous within 24 hours.",
+    "Don't take ibuprofen or aspirin until dengue is ruled out. They can cause bleeding.",
+    "Drink plenty of fluids. Pale yellow pee means you're getting enough.",
+    "If the fever is uncomfortable, paracetamol (acetaminophen) can help. Follow the label.",
+    "Keep the room comfortable and wear light clothes."
+   ],
+   "watch": [
+    "Struggling to breathe, or too breathless to talk",
+    "Chest pain or pressure",
+    "Confused, very drowsy or hard to wake",
+    "Blue, grey or very pale lips, tongue or skin"
+   ],
+   "sources": [
+    {
+     "name": "NHS: Fever in adults",
+     "url": "https://www.nhs.uk/symptoms/fever-in-adults/"
+    }
+   ]
+  }
+ },
+ {
+  "name": "fever with a stiff neck",
+  "input": {
+   "age": "adult",
+   "symptoms": [
+    "fever"
+   ],
+   "extras": [],
+   "signs": [
+    "stiff_neck"
+   ],
+   "flagged": [],
+   "duration": "d1",
+   "severity": "mild"
+  },
+  "output": {
+   "urgency": "emergency",
+   "headline": "Get emergency help now.",
+   "because": [
+    "Stiff neck, or bright light hurts the eyes."
+   ],
+   "causes": [
+    {
+     "name": "Meningitis",
+     "why": "It's rare, but a stiff neck, light hurting the eyes or a rash that doesn't fade can be signs of it."
+    },
+    {
+     "name": "Another infection",
+     "why": "A fever is the body's normal way of fighting an infection."
+    }
+   ],
+   "steps": [
+    "Call your local emergency number, or have someone take you to the nearest hospital now.",
+    "Don't drive yourself.",
+    "Bring any medicines you take."
+   ],
+   "watch": [],
+   "sources": [
+    {
+     "name": "NHS: Fever in adults",
+     "url": "https://www.nhs.uk/symptoms/fever-in-adults/"
+    }
+   ]
+  }
+ },
+ {
+  "name": "cough for a month",
+  "input": {
+   "age": "adult",
+   "symptoms": [
+    "cough"
+   ],
+   "extras": [],
+   "signs": [],
+   "flagged": [],
+   "duration": "long",
+   "severity": "mild"
+  },
+  "output": {
+   "urgency": "routine",
+   "headline": "Book a visit with a doctor or health worker.",
+   "because": [
+    "It has lasted longer than usual."
+   ],
+   "causes": [
+    {
+     "name": "Common cold",
+     "why": "A runny nose, sore throat and cough together are the usual pattern."
+    },
+    {
+     "name": "Allergies",
+     "why": "Pollen, dust or pets can cause sneezing, itchy eyes or a cough without a fever."
+    }
+   ],
+   "steps": [
+    "Book a visit in the next few days, sooner if it gets worse.",
+    "Rest, and take it easy until you feel better.",
+    "Try a warm drink with lemon and honey.",
+    "Drink plenty of fluids. Pale yellow pee means you're getting enough.",
+    "Stay away from smoke and dusty air.",
+    "Wash your hands often so others don't catch it."
+   ],
+   "watch": [
+    "The cough quickly gets worse",
+    "It gets harder to breathe",
+    "Coughing up blood"
+   ],
+   "sources": [
+    {
+     "name": "NHS: Cough",
+     "url": "https://www.nhs.uk/symptoms/cough/"
+    }
+   ]
+  }
+ },
+ {
+  "name": "cough for two weeks",
+  "input": {
+   "age": "adult",
+   "symptoms": [
+    "cough"
+   ],
+   "extras": [],
+   "signs": [],
+   "flagged": [],
+   "duration": "w3",
+   "severity": "mild"
+  },
+  "output": {
+   "urgency": "self_care",
+   "headline": "You can usually look after this at home.",
+   "because": [],
+   "causes": [
+    {
+     "name": "Common cold",
+     "why": "A runny nose, sore throat and cough together are the usual pattern."
+    },
+    {
+     "name": "Allergies",
+     "why": "Pollen, dust or pets can cause sneezing, itchy eyes or a cough without a fever."
+    }
+   ],
+   "steps": [
+    "Rest, and take it easy until you feel better.",
+    "Try a warm drink with lemon and honey.",
+    "Drink plenty of fluids. Pale yellow pee means you're getting enough.",
+    "Stay away from smoke and dusty air.",
+    "Wash your hands often so others don't catch it."
+   ],
+   "watch": [
+    "The cough quickly gets worse",
+    "It gets harder to breathe",
+    "Coughing up blood"
+   ],
+   "sources": [
+    {
+     "name": "NHS: Cough",
+     "url": "https://www.nhs.uk/symptoms/cough/"
+    }
+   ]
+  }
+ },
+ {
+  "name": "coughing blood",
+  "input": {
+   "age": "adult",
+   "symptoms": [
+    "cough"
+   ],
+   "extras": [],
+   "signs": [
+    "cough_blood"
+   ],
+   "flagged": [],
+   "duration": "d1",
+   "severity": "mild"
+  },
+  "output": {
+   "urgency": "urgent",
+   "headline": "See a doctor or health worker within a day.",
+   "because": [
+    "Coughing up blood."
+   ],
+   "causes": [
+    {
+     "name": "Common cold",
+     "why": "A runny nose, sore throat and cough together are the usual pattern."
+    },
+    {
+     "name": "Allergies",
+     "why": "Pollen, dust or pets can cause sneezing, itchy eyes or a cough without a fever."
+    }
+   ],
+   "steps": [
+    "See a doctor, clinic or health worker today or tomorrow. Bring any medicines you take.",
+    "Rest, and take it easy until you feel better.",
+    "Try a warm drink with lemon and honey.",
+    "Drink plenty of fluids. Pale yellow pee means you're getting enough.",
+    "Stay away from smoke and dusty air.",
+    "Wash your hands often so others don't catch it."
+   ],
+   "watch": [
+    "Struggling to breathe, or too breathless to talk",
+    "Chest pain or pressure",
+    "Confused, very drowsy or hard to wake",
+    "Blue, grey or very pale lips, tongue or skin"
+   ],
+   "sources": [
+    {
+     "name": "NHS: Cough",
+     "url": "https://www.nhs.uk/symptoms/cough/"
+    }
+   ]
+  }
+ },
+ {
+  "name": "possible appendicitis",
+  "input": {
+   "age": "adult",
+   "symptoms": [
+    "stomach_pain"
+   ],
+   "extras": [],
+   "signs": [
+    "lower_right"
+   ],
+   "flagged": [],
+   "duration": "d1",
+   "severity": "mild"
+  },
+  "output": {
+   "urgency": "emergency",
+   "headline": "Get emergency help now.",
+   "because": [
+    "Pain that has moved to the lower right of the belly."
+   ],
+   "causes": [
+    {
+     "name": "Appendicitis",
+     "why": "Pain that moves to the lower right of the belly is the usual sign."
+    },
+    {
+     "name": "Gas or indigestion",
+     "why": "Bloating, a full feeling or pain after meals often comes from these."
+    }
+   ],
+   "steps": [
+    "Call your local emergency number, or have someone take you to the nearest hospital now.",
+    "Don't drive yourself.",
+    "Bring any medicines you take."
+   ],
+   "watch": [],
+   "sources": [
+    {
+     "name": "NHS: Stomach ache",
+     "url": "https://www.nhs.uk/symptoms/stomach-ache/"
+    }
+   ]
+  }
+ },
+ {
+  "name": "stomach pain in pregnancy",
+  "input": {
+   "age": "adult",
+   "symptoms": [
+    "stomach_pain"
+   ],
+   "extras": [
+    "pregnant"
+   ],
+   "signs": [],
+   "flagged": [],
+   "duration": "d1",
+   "severity": "mild"
+  },
+  "output": {
+   "urgency": "urgent",
+   "headline": "See a doctor or health worker within a day.",
+   "because": [
+    "In pregnancy, this should be checked soon."
+   ],
+   "causes": [
+    {
+     "name": "Gas or indigestion",
+     "why": "Bloating, a full feeling or pain after meals often comes from these."
+    }
+   ],
+   "steps": [
+    "See a doctor, clinic or health worker today or tomorrow. Bring any medicines you take.",
+    "Take small sips of water often. Oral rehydration salts help replace what you lose. Follow the packet.",
+    "Eat when you feel able. Leave out fatty and spicy food.",
+    "Hold something warm, wrapped in a cloth, on the sore spot.",
+    "Rest, and take it easy until you feel better."
+   ],
+   "watch": [
+    "Struggling to breathe, or too breathless to talk",
+    "Chest pain or pressure",
+    "Confused, very drowsy or hard to wake",
+    "Blue, grey or very pale lips, tongue or skin"
+   ],
+   "sources": [
+    {
+     "name": "NHS: Stomach ache",
+     "url": "https://www.nhs.uk/symptoms/stomach-ache/"
+    }
+   ]
+  }
+ },
+ {
+  "name": "vomiting for 3 days",
+  "input": {
+   "age": "adult",
+   "symptoms": [
+    "vomiting"
+   ],
+   "extras": [],
+   "signs": [],
+   "flagged": [],
+   "duration": "d4",
+   "severity": "mild"
+  },
+  "output": {
+   "urgency": "urgent",
+   "headline": "See a doctor or health worker within a day.",
+   "because": [
+    "Vomiting for more than 2 days can dry you out."
+   ],
+   "causes": [
+    {
+     "name": "Stomach bug",
+     "why": "Vomiting and diarrhea are most often caused by a virus."
+    },
+    {
+     "name": "Food poisoning",
+     "why": "It can start hours or days after eating food that has gone bad."
+    }
+   ],
+   "steps": [
+    "See a doctor, clinic or health worker today or tomorrow. Bring any medicines you take.",
+    "Take small sips of water often. Oral rehydration salts help replace what you lose. Follow the packet.",
+    "Eat when you feel able. Leave out fatty and spicy food.",
+    "Rest, and take it easy until you feel better.",
+    "Wash your hands often so others don't catch it.",
+    "Skip fruit juice and fizzy drinks. They can make diarrhea worse."
+   ],
+   "watch": [
+    "Struggling to breathe, or too breathless to talk",
+    "Chest pain or pressure",
+    "Confused, very drowsy or hard to wake",
+    "Blue, grey or very pale lips, tongue or skin"
+   ],
+   "sources": [
+    {
+     "name": "NHS: Diarrhoea and vomiting",
+     "url": "https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/"
+    }
+   ]
+  }
+ },
+ {
+  "name": "diarrhea for 6 days",
+  "input": {
+   "age": "adult",
+   "symptoms": [
+    "diarrhea"
+   ],
+   "extras": [],
+   "signs": [],
+   "flagged": [],
+   "duration": "d7",
+   "severity": "mild"
+  },
+  "output": {
+   "urgency": "self_care",
+   "headline": "You can usually look after this at home.",
+   "because": [],
+   "causes": [
+    {
+     "name": "Stomach bug",
+     "why": "Vomiting and diarrhea are most often caused by a virus."
+    },
+    {
+     "name": "Food poisoning",
+     "why": "It can start hours or days after eating food that has gone bad."
+    }
+   ],
+   "steps": [
+    "Take small sips of water often. Oral rehydration salts help replace what you lose. Follow the packet.",
+    "Skip fruit juice and fizzy drinks. They can make diarrhea worse.",
+    "Eat when you feel able. Leave out fatty and spicy food.",
+    "Wash your hands often so others don't catch it."
+   ],
+   "watch": [
+    "Diarrhea that lasts more than 7 days",
+    "Blood in the poop",
+    "Peeing very little"
+   ],
+   "sources": [
+    {
+     "name": "NHS: Diarrhoea and vomiting",
+     "url": "https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/"
+    }
+   ]
+  }
+ },
+ {
+  "name": "diarrhea for 10 days",
+  "input": {
+   "age": "adult",
+   "symptoms": [
+    "diarrhea"
+   ],
+   "extras": [],
+   "signs": [],
+   "flagged": [],
+   "duration": "w3",
+   "severity": "mild"
+  },
+  "output": {
+   "urgency": "urgent",
+   "headline": "See a doctor or health worker within a day.",
+   "because": [
+    "Diarrhea for more than 7 days should be checked."
+   ],
+   "causes": [
+    {
+     "name": "Stomach bug",
+     "why": "Vomiting and diarrhea are most often caused by a virus."
+    },
+    {
+     "name": "Food poisoning",
+     "why": "It can start hours or days after eating food that has gone bad."
+    }
+   ],
+   "steps": [
+    "See a doctor, clinic or health worker today or tomorrow. Bring any medicines you take.",
+    "Take small sips of water often. Oral rehydration salts help replace what you lose. Follow the packet.",
+    "Skip fruit juice and fizzy drinks. They can make diarrhea worse.",
+    "Eat when you feel able. Leave out fatty and spicy food.",
+    "Wash your hands often so others don't catch it."
+   ],
+   "watch": [
+    "Struggling to breathe, or too breathless to talk",
+    "Chest pain or pressure",
+    "Confused, very drowsy or hard to wake",
+    "Blue, grey or very pale lips, tongue or skin"
+   ],
+   "sources": [
+    {
+     "name": "NHS: Diarrhoea and vomiting",
+     "url": "https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/"
+    }
+   ]
+  }
+ },
+ {
+  "name": "diabetes and vomiting",
+  "input": {
+   "age": "adult",
+   "symptoms": [
+    "vomiting"
+   ],
+   "extras": [
+    "longterm"
+   ],
+   "signs": [],
+   "flagged": [],
+   "duration": "d1",
+   "severity": "mild"
+  },
+  "output": {
+   "urgency": "urgent",
+   "headline": "See a doctor or health worker within a day.",
+   "because": [
+    "With a long-term illness, this should be checked soon."
+   ],
+   "causes": [
+    {
+     "name": "Stomach bug",
+     "why": "Vomiting and diarrhea are most often caused by a virus."
+    },
+    {
+     "name": "Food poisoning",
+     "why": "It can start hours or days after eating food that has gone bad."
+    }
+   ],
+   "steps": [
+    "See a doctor, clinic or health worker today or tomorrow. Bring any medicines you take.",
+    "Take small sips of water often. Oral rehydration salts help replace what you lose. Follow the packet.",
+    "Eat when you feel able. Leave out fatty and spicy food.",
+    "Rest, and take it easy until you feel better.",
+    "Wash your hands often so others don't catch it.",
+    "Skip fruit juice and fizzy drinks. They can make diarrhea worse."
+   ],
+   "watch": [
+    "Struggling to breathe, or too breathless to talk",
+    "Chest pain or pressure",
+    "Confused, very drowsy or hard to wake",
+    "Blue, grey or very pale lips, tongue or skin"
+   ],
+   "sources": [
+    {
+     "name": "NHS: Diarrhoea and vomiting",
+     "url": "https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/"
+    }
+   ]
+  }
+ },
+ {
+  "name": "mild headache",
+  "input": {
+   "age": "adult",
+   "symptoms": [
+    "headache"
+   ],
+   "extras": [],
+   "signs": [],
+   "flagged": [],
+   "duration": "d1",
+   "severity": "mild"
+  },
+  "output": {
+   "urgency": "self_care",
+   "headline": "You can usually look after this at home.",
+   "because": [],
+   "causes": [
+    {
+     "name": "Tension headache",
+     "why": "Stress, tiredness, screens or missed meals can bring one on."
+    },
+    {
+     "name": "Not enough fluids",
+     "why": "Being dehydrated can cause headaches, dizziness and tiredness."
+    }
+   ],
+   "steps": [
+    "Drink plenty of fluids. Pale yellow pee means you're getting enough.",
+    "Rest somewhere quiet, and take a break from screens.",
+    "A common pain reliever like paracetamol (acetaminophen) can help. Follow the label.",
+    "Eat regular meals. Skipping them can make a headache worse.",
+    "Rest, and take it easy until you feel better."
+   ],
+   "watch": [
+    "Vomiting with the headache",
+    "It's worse when you cough, bend or exercise",
+    "Sore scalp, or jaw pain when eating"
+   ],
+   "sources": [
+    {
+     "name": "NHS: Headaches",
+     "url": "https://www.nhs.uk/symptoms/headaches/"
+    }
+   ]
+  }
+ },
+ {
+  "name": "severe headache",
+  "input": {
+   "age": "adult",
+   "symptoms": [
+    "headache"
+   ],
+   "extras": [],
+   "signs": [],
+   "flagged": [],
+   "duration": "d1",
+   "severity": "severe"
+  },
+  "output": {
+   "urgency": "urgent",
+   "headline": "See a doctor or health worker within a day.",
+   "because": [
+    "It feels severe."
+   ],
+   "causes": [
+    {
+     "name": "Tension headache",
+     "why": "Stress, tiredness, screens or missed meals can bring one on."
+    },
+    {
+     "name": "Not enough fluids",
+     "why": "Being dehydrated can cause headaches, dizziness and tiredness."
+    }
+   ],
+   "steps": [
+    "See a doctor, clinic or health worker today or tomorrow. Bring any medicines you take.",
+    "Drink plenty of fluids. Pale yellow pee means you're getting enough.",
+    "Rest somewhere quiet, and take a break from screens.",
+    "A common pain reliever like paracetamol (acetaminophen) can help. Follow the label.",
+    "Eat regular meals. Skipping them can make a headache worse.",
+    "Rest, and take it easy until you feel better."
+   ],
+   "watch": [
+    "Struggling to breathe, or too breathless to talk",
+    "Chest pain or pressure",
+    "Confused, very drowsy or hard to wake",
+    "Blue, grey or very pale lips, tongue or skin"
+   ],
+   "sources": [
+    {
+     "name": "NHS: Headaches",
+     "url": "https://www.nhs.uk/symptoms/headaches/"
+    }
+   ]
+  }
+ },
+ {
+  "name": "headache with vomiting",
+  "input": {
+   "age": "adult",
+   "symptoms": [
+    "headache",
+    "vomiting"
+   ],
+   "extras": [],
+   "signs": [],
+   "flagged": [],
+   "duration": "d1",
+   "severity": "mild"
+  },
+  "output": {
+   "urgency": "urgent",
+   "headline": "See a doctor or health worker within a day.",
+   "because": [
+    "Vomiting with a headache should be checked soon."
+   ],
+   "causes": [
+    {
+     "name": "Stomach bug",
+     "why": "Vomiting and diarrhea are most often caused by a virus."
+    },
+    {
+     "name": "Migraine",
+     "why": "Migraines cause a strong headache, often with nausea or dizziness."
+    },
+    {
+     "name": "Food poisoning",
+     "why": "It can start hours or days after eating food that has gone bad."
+    }
+   ],
+   "steps": [
+    "See a doctor, clinic or health worker today or tomorrow. Bring any medicines you take.",
+    "Drink plenty of fluids. Pale yellow pee means you're getting enough.",
+    "Take small sips of water often. Oral rehydration salts help replace what you lose. Follow the packet.",
+    "Rest somewhere quiet, and take a break from screens.",
+    "Eat when you feel able. Leave out fatty and spicy food.",
+    "A common pain reliever like paracetamol (acetaminophen) can help. Follow the label."
+   ],
+   "watch": [
+    "Struggling to breathe, or too breathless to talk",
+    "Chest pain or pressure",
+    "Confused, very drowsy or hard to wake",
+    "Blue, grey or very pale lips, tongue or skin"
+   ],
+   "sources": [
+    {
+     "name": "NHS: Headaches",
+     "url": "https://www.nhs.uk/symptoms/headaches/"
+    },
+    {
+     "name": "NHS: Diarrhoea and vomiting",
+     "url": "https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/"
+    }
+   ]
+  }
+ },
+ {
+  "name": "possible stroke",
+  "input": {
+   "age": "adult",
+   "symptoms": [
+    "dizziness"
+   ],
+   "extras": [],
+   "signs": [
+    "stroke"
+   ],
+   "flagged": [],
+   "duration": "d1",
+   "severity": "mild"
+  },
+  "output": {
+   "urgency": "emergency",
+   "headline": "Get emergency help now.",
+   "because": [
+    "Weak or numb on one side, a drooping face or slurred speech."
+   ],
+   "causes": [
+    {
+     "name": "Stroke",
+     "why": "Sudden weakness on one side, a drooping face or slurred speech can be signs of it."
+    },
+    {
+     "name": "Low blood pressure when standing",
+     "why": "Getting up quickly can make you dizzy for a moment."
+    },
+    {
+     "name": "Not enough fluids",
+     "why": "Being dehydrated can cause headaches, dizziness and tiredness."
+    }
+   ],
+   "steps": [
+    "Call your local emergency number, or have someone take you to the nearest hospital now.",
+    "Don't drive yourself.",
+    "Bring any medicines you take."
+   ],
+   "watch": [],
+   "sources": [
+    {
+     "name": "NHS: Dizziness",
+     "url": "https://www.nhs.uk/symptoms/dizziness/"
+    }
+   ]
+  }
+ },
+ {
+  "name": "back pain with numb legs",
+  "input": {
+   "age": "adult",
+   "symptoms": [
+    "back_pain"
+   ],
+   "extras": [],
+   "signs": [
+    "legs"
+   ],
+   "flagged": [],
+   "duration": "d1",
+   "severity": "mild"
+  },
+  "output": {
+   "urgency": "emergency",
+   "headline": "Get emergency help now.",
+   "because": [
+    "Numb or weak legs, numbness between the legs, or new trouble peeing or pooping."
+   ],
+   "causes": [
+    {
+     "name": "Muscle strain",
+     "why": "Lifting, bad posture or hard exercise can strain muscles."
+    }
+   ],
+   "steps": [
+    "Call your local emergency number, or have someone take you to the nearest hospital now.",
+    "Don't drive yourself.",
+    "Bring any medicines you take."
+   ],
+   "watch": [],
+   "sources": [
+    {
+     "name": "NHS: Back pain",
+     "url": "https://www.nhs.uk/conditions/back-pain/"
+    }
+   ]
+  }
+ },
+ {
+  "name": "urine infection, adult",
+  "input": {
+   "age": "adult",
+   "symptoms": [
+    "painful_pee"
+   ],
+   "extras": [],
+   "signs": [],
+   "flagged": [],
+   "duration": "d1",
+   "severity": "mild"
+  },
+  "output": {
+   "urgency": "routine",
+   "headline": "Book a visit with a doctor or health worker.",
+   "because": [
+    "Pain when peeing often needs treatment."
+   ],
+   "causes": [
+    {
+     "name": "Urine infection (UTI)",
+     "why": "Burning when you pee, or needing to go often, is the usual sign."
+    }
+   ],
+   "steps": [
+    "Book a visit in the next few days, sooner if it gets worse.",
+    "Drink enough that your pee stays pale. Skip coffee and alcohol.",
+    "Drink plenty of fluids. Pale yellow pee means you're getting enough.",
+    "Rest, and take it easy until you feel better.",
+    "A common pain reliever like paracetamol (acetaminophen) can help. Follow the label."
+   ],
+   "watch": [
+    "Fever or shivering",
+    "Pain in the back under the ribs",
+    "No better within 2 days"
+   ],
+   "sources": [
+    {
+     "name": "NHS: Urinary tract infections",
+     "url": "https://www.nhs.uk/conditions/urinary-tract-infections-utis/"
+    }
+   ]
+  }
+ },
+ {
+  "name": "urine infection, older adult",
+  "input": {
+   "age": "older",
+   "symptoms": [
+    "painful_pee"
+   ],
+   "extras": [],
+   "signs": [],
+   "flagged": [],
+   "duration": "d1",
+   "severity": "mild"
+  },
+  "output": {
+   "urgency": "urgent",
+   "headline": "See a doctor or health worker within a day.",
+   "because": [
+    "Pain when peeing should be checked sooner at this age."
+   ],
+   "causes": [
+    {
+     "name": "Urine infection (UTI)",
+     "why": "Burning when you pee, or needing to go often, is the usual sign."
+    }
+   ],
+   "steps": [
+    "See a doctor, clinic or health worker today or tomorrow. Bring any medicines you take.",
+    "Drink enough that your pee stays pale. Skip coffee and alcohol.",
+    "Drink plenty of fluids. Pale yellow pee means you're getting enough.",
+    "Rest, and take it easy until you feel better.",
+    "A common pain reliever like paracetamol (acetaminophen) can help. Follow the label."
+   ],
+   "watch": [
+    "Struggling to breathe, or too breathless to talk",
+    "Chest pain or pressure",
+    "Confused, very drowsy or hard to wake",
+    "Blue, grey or very pale lips, tongue or skin"
+   ],
+   "sources": [
+    {
+     "name": "NHS: Urinary tract infections",
+     "url": "https://www.nhs.uk/conditions/urinary-tract-infections-utis/"
+    }
+   ]
+  }
+ },
+ {
+  "name": "kidney infection",
+  "input": {
+   "age": "adult",
+   "symptoms": [
+    "painful_pee",
+    "fever"
+   ],
+   "extras": [],
+   "signs": [],
+   "flagged": [],
+   "duration": "d1",
+   "severity": "mild"
+  },
+  "output": {
+   "urgency": "urgent",
+   "headline": "See a doctor or health worker within a day.",
+   "because": [
+    "A fever with pain when peeing can be a kidney infection."
+   ],
+   "causes": [
+    {
+     "name": "Kidney infection",
+     "why": "Pain when peeing with a fever or back pain can mean an infection has reached the kidneys."
+    },
+    {
+     "name": "Urine infection (UTI)",
+     "why": "Burning when you pee, or needing to go often, is the usual sign."
+    },
+    {
+     "name": "Another infection",
+     "why": "A fever is the body's normal way of fighting an infection."
+    }
+   ],
+   "steps": [
+    "See a doctor, clinic or health worker today or tomorrow. Bring any medicines you take.",
+    "Drink plenty of fluids. Pale yellow pee means you're getting enough.",
+    "Drink enough that your pee stays pale. Skip coffee and alcohol.",
+    "If the fever is uncomfortable, paracetamol (acetaminophen) can help. Follow the label.",
+    "Keep the room comfortable and wear light clothes.",
+    "Rest, and take it easy until you feel better."
+   ],
+   "watch": [
+    "Struggling to breathe, or too breathless to talk",
+    "Chest pain or pressure",
+    "Confused, very drowsy or hard to wake",
+    "Blue, grey or very pale lips, tongue or skin"
+   ],
+   "sources": [
+    {
+     "name": "NHS: Fever in adults",
+     "url": "https://www.nhs.uk/symptoms/fever-in-adults/"
+    },
+    {
+     "name": "NHS: Urinary tract infections",
+     "url": "https://www.nhs.uk/conditions/urinary-tract-infections-utis/"
+    }
+   ]
+  }
+ },
+ {
+  "name": "fever and rash in a child",
+  "input": {
+   "age": "child",
+   "symptoms": [
+    "fever",
+    "rash"
+   ],
+   "extras": [],
+   "signs": [],
+   "flagged": [],
+   "duration": "d1",
+   "severity": "mild"
+  },
+  "output": {
+   "urgency": "urgent",
+   "headline": "See a doctor or health worker within a day.",
+   "because": [
+    "A fever with a rash should be checked soon."
+   ],
+   "causes": [
+    {
+     "name": "A virus with a rash",
+     "why": "Many common viruses cause a fever with a rash."
+    },
+    {
+     "name": "Another infection",
+     "why": "A fever is the body's normal way of fighting an infection."
+    }
+   ],
+   "steps": [
+    "See a doctor, clinic or health worker today or tomorrow. Bring any medicines you take.",
+    "Drink plenty of fluids. Pale yellow pee means you're getting enough.",
+    "Keep the skin cool and try not to scratch.",
+    "If they're upset by the fever, children's paracetamol (acetaminophen) can help. Follow the label for their age and weight. Never give aspirin to anyone under 16.",
+    "Stop using any new soap, cream or food that came before the rash.",
+    "Dress them lightly and check on them through the night. Don't sponge them with water."
+   ],
+   "watch": [
+    "Struggling to breathe, or too breathless to talk",
+    "Chest pain or pressure",
+    "Confused, very drowsy or hard to wake",
+    "Blue, grey or very pale lips, tongue or skin"
+   ],
+   "sources": [
+    {
+     "name": "NHS: Fever in adults",
+     "url": "https://www.nhs.uk/symptoms/fever-in-adults/"
+    },
+    {
+     "name": "NHS: Rashes in babies and children",
+     "url": "https://www.nhs.uk/symptoms/rashes-babies-and-children/"
+    }
+   ]
+  }
+ },
+ {
+  "name": "chest pain",
+  "input": {
+   "age": "adult",
+   "symptoms": [
+    "chest_pain"
+   ],
+   "extras": [],
+   "signs": [],
+   "flagged": [],
+   "duration": "d1",
+   "severity": "mild"
+  },
+  "output": {
+   "urgency": "emergency",
+   "headline": "Get emergency help now.",
+   "because": [
+    "Chest pain should be checked right away."
+   ],
+   "causes": [
+    {
+     "name": "Heart or lung problem",
+     "why": "Chest pain or trouble breathing has many causes, and some are serious."
+    }
+   ],
+   "steps": [
+    "Call your local emergency number, or have someone take you to the nearest hospital now.",
+    "Don't drive yourself.",
+    "Bring any medicines you take."
+   ],
+   "watch": [],
+   "sources": []
+  }
+ },
+ {
+  "name": "trouble breathing",
+  "input": {
+   "age": "adult",
+   "symptoms": [
+    "breathless",
+    "cough"
+   ],
+   "extras": [],
+   "signs": [],
+   "flagged": [],
+   "duration": "d1",
+   "severity": "mild"
+  },
+  "output": {
+   "urgency": "emergency",
+   "headline": "Get emergency help now.",
+   "because": [
+    "Trouble breathing should be checked right away."
+   ],
+   "causes": [
+    {
+     "name": "Heart or lung problem",
+     "why": "Chest pain or trouble breathing has many causes, and some are serious."
+    },
+    {
+     "name": "Common cold",
+     "why": "A runny nose, sore throat and cough together are the usual pattern."
+    },
+    {
+     "name": "Allergies",
+     "why": "Pollen, dust or pets can cause sneezing, itchy eyes or a cough without a fever."
+    }
+   ],
+   "steps": [
+    "Call your local emergency number, or have someone take you to the nearest hospital now.",
+    "Don't drive yourself.",
+    "Bring any medicines you take."
+   ],
+   "watch": [],
+   "sources": [
+    {
+     "name": "NHS: Cough",
+     "url": "https://www.nhs.uk/symptoms/cough/"
+    }
+   ]
+  }
+ },
+ {
+  "name": "earache for 3 days",
+  "input": {
+   "age": "child",
+   "symptoms": [
+    "earache"
+   ],
+   "extras": [],
+   "signs": [],
+   "flagged": [],
+   "duration": "d4",
+   "severity": "mild"
+  },
+  "output": {
+   "urgency": "urgent",
+   "headline": "See a doctor or health worker within a day.",
+   "because": [
+    "Earache for more than 2 to 3 days should be checked."
+   ],
+   "causes": [
+    {
+     "name": "Ear infection",
+     "why": "This is the most common cause of earache, above all in children."
+    }
+   ],
+   "steps": [
+    "See a doctor, clinic or health worker today or tomorrow. Bring any medicines you take.",
+    "Children's paracetamol (acetaminophen) can ease pain. Follow the label for their age and weight. Never give aspirin to anyone under 16.",
+    "Hold something warm, wrapped in a cloth, on the sore spot.",
+    "Keep water out of the ear and don't put anything inside it."
+   ],
+   "watch": [
+    "Struggling to breathe, or too breathless to talk",
+    "Chest pain or pressure",
+    "Confused, very drowsy or hard to wake",
+    "Blue, grey or very pale lips, tongue or skin"
+   ],
+   "sources": [
+    {
+     "name": "NHS: Earache",
+     "url": "https://www.nhs.uk/symptoms/earache/"
+    }
+   ]
+  }
+ },
+ {
+  "name": "heartburn",
+  "input": {
+   "age": "adult",
+   "symptoms": [
+    "heartburn"
+   ],
+   "extras": [],
+   "signs": [],
+   "flagged": [],
+   "duration": "w3",
+   "severity": "mild"
+  },
+  "output": {
+   "urgency": "self_care",
+   "headline": "You can usually look after this at home.",
+   "because": [],
+   "causes": [
+    {
+     "name": "Acid reflux",
+     "why": "Stomach acid coming up causes a burning feeling, often after meals or when lying down."
+    }
+   ],
+   "steps": [
+    "Eat smaller meals, and don't eat in the 3 to 4 hours before bed.",
+    "Stay upright after eating, and avoid food that sets it off.",
+    "Eat when you feel able. Leave out fatty and spicy food.",
+    "Stay away from smoke and dusty air."
+   ],
+   "watch": [
+    "Being sick again and again",
+    "Pain that spreads to the arm, jaw or back"
+   ],
+   "sources": [
+    {
+     "name": "NHS: Heartburn and acid reflux",
+     "url": "https://www.nhs.uk/conditions/heartburn-and-acid-reflux/"
+    }
+   ]
+  }
+ },
+ {
+  "name": "tired for a month, older",
+  "input": {
+   "age": "older",
+   "symptoms": [
+    "tired"
+   ],
+   "extras": [],
+   "signs": [],
+   "flagged": [],
+   "duration": "long",
+   "severity": "mild"
+  },
+  "output": {
+   "urgency": "routine",
+   "headline": "Book a visit with a doctor or health worker.",
+   "because": [
+    "It has lasted longer than usual."
+   ],
+   "causes": [
+    {
+     "name": "Poor sleep or stress",
+     "why": "These are the most common reasons for feeling tired."
+    },
+    {
+     "name": "Low iron (anemia)",
+     "why": "Low iron can cause tiredness that doesn't go away. A blood test can tell."
+    },
+    {
+     "name": "Not enough fluids",
+     "why": "Being dehydrated can cause headaches, dizziness and tiredness."
+    }
+   ],
+   "steps": [
+    "Book a visit in the next few days, sooner if it gets worse.",
+    "Rest, and take it easy until you feel better.",
+    "Keep regular sleep times, and cut down on caffeine and alcohol.",
+    "Drink plenty of fluids. Pale yellow pee means you're getting enough.",
+    "Move a little every day. Even a short walk helps."
+   ],
+   "watch": [
+    "You're too weak to get out of bed",
+    "A new high fever"
+   ],
+   "sources": []
+  }
+ },
+ {
+  "name": "red flag in the note",
+  "input": {
+   "age": "adult",
+   "symptoms": [
+    "cough"
+   ],
+   "extras": [],
+   "signs": [],
+   "flagged": [
+    "chest pain"
+   ],
+   "duration": "d1",
+   "severity": "mild"
+  },
+  "output": {
+   "urgency": "emergency",
+   "headline": "Get emergency help now.",
+   "because": [
+    "You mentioned chest pain."
+   ],
+   "causes": [
+    {
+     "name": "Common cold",
+     "why": "A runny nose, sore throat and cough together are the usual pattern."
+    },
+    {
+     "name": "Allergies",
+     "why": "Pollen, dust or pets can cause sneezing, itchy eyes or a cough without a fever."
+    }
+   ],
+   "steps": [
+    "Call your local emergency number, or have someone take you to the nearest hospital now.",
+    "Don't drive yourself.",
+    "Bring any medicines you take."
+   ],
+   "watch": [],
+   "sources": [
+    {
+     "name": "NHS: Cough",
+     "url": "https://www.nhs.uk/symptoms/cough/"
+    }
+   ]
+  }
+ },
+ {
+  "name": "sore eye and rash",
+  "input": {
+   "age": "adult",
+   "symptoms": [
+    "red_eye",
+    "rash"
+   ],
+   "extras": [],
+   "signs": [],
+   "flagged": [],
+   "duration": "d1",
+   "severity": "mild"
+  },
+  "output": {
+   "urgency": "self_care",
+   "headline": "You can usually look after this at home.",
+   "because": [],
+   "causes": [
+    {
+     "name": "Conjunctivitis (pink eye)",
+     "why": "Red, gritty or sticky eyes are the usual signs."
+    },
+    {
+     "name": "Allergic reaction or irritation",
+     "why": "Food, plants, soap or insect bites can set off an itchy rash."
+    },
+    {
+     "name": "Allergies",
+     "why": "Pollen, dust or pets can cause sneezing, itchy eyes or a cough without a fever."
+    }
+   ],
+   "steps": [
+    "Wipe the eye gently with clean cotton and cooled boiled water.",
+    "Keep the skin cool and try not to scratch.",
+    "Don't share towels or pillows, and don't wear contact lenses.",
+    "Stop using any new soap, cream or food that came before the rash.",
+    "Wash your hands often so others don't catch it."
+   ],
+   "watch": [
+    "Pain in the eye, or light hurts it",
+    "A fever as well as the rash",
+    "Any change in sight",
+    "It spreads fast, or becomes painful"
+   ],
+   "sources": [
+    {
+     "name": "NHS: Conjunctivitis",
+     "url": "https://www.nhs.uk/conditions/conjunctivitis/"
+    },
+    {
+     "name": "NHS: Rashes in babies and children",
+     "url": "https://www.nhs.uk/symptoms/rashes-babies-and-children/"
+    }
+   ]
+  }
+ },
+ {
+  "name": "four symptoms",
+  "input": {
+   "age": "adult",
+   "symptoms": [
+    "cough",
+    "runny_nose",
+    "body_aches",
+    "tired"
+   ],
+   "extras": [],
+   "signs": [],
+   "flagged": [],
+   "duration": "d4",
+   "severity": "moderate"
+  },
+  "output": {
+   "urgency": "self_care",
+   "headline": "You can usually look after this at home.",
+   "because": [],
+   "causes": [
+    {
+     "name": "COVID-19",
+     "why": "It can feel like a cold or flu, with a cough, fever or sore throat."
+    },
+    {
+     "name": "Muscle strain",
+     "why": "Lifting, bad posture or hard exercise can strain muscles."
+    },
+    {
+     "name": "Common cold",
+     "why": "A runny nose, sore throat and cough together are the usual pattern."
+    }
+   ],
+   "steps": [
+    "Rest, and take it easy until you feel better.",
+    "Keep regular sleep times, and cut down on caffeine and alcohol.",
+    "Hold something warm, wrapped in a cloth, on the sore spot.",
+    "Drink plenty of fluids. Pale yellow pee means you're getting enough.",
+    "Try a warm drink with lemon and honey.",
+    "A common pain reliever like paracetamol (acetaminophen) can help. Follow the label."
+   ],
+   "watch": [
+    "You're too weak to get out of bed",
+    "One joint is hot, red and swollen",
+    "Symptoms suddenly get worse",
+    "The cough quickly gets worse"
+   ],
+   "sources": [
+    {
+     "name": "NHS: Cough",
+     "url": "https://www.nhs.uk/symptoms/cough/"
+    }
+   ]
+  }
+ },
+ {
+  "name": "child with vomiting and diarrhea",
+  "input": {
+   "age": "child",
+   "symptoms": [
+    "vomiting",
+    "diarrhea"
+   ],
+   "extras": [],
+   "signs": [],
+   "flagged": [],
+   "duration": "d1",
+   "severity": "mild"
+  },
+  "output": {
+   "urgency": "self_care",
+   "headline": "You can usually look after this at home.",
+   "because": [],
+   "causes": [
+    {
+     "name": "Stomach bug",
+     "why": "Vomiting and diarrhea are most often caused by a virus."
+    },
+    {
+     "name": "Food poisoning",
+     "why": "It can start hours or days after eating food that has gone bad."
+    }
+   ],
+   "steps": [
+    "Take small sips of water often. Oral rehydration salts help replace what you lose. Follow the packet.",
+    "Eat when you feel able. Leave out fatty and spicy food.",
+    "Skip fruit juice and fizzy drinks. They can make diarrhea worse.",
+    "Rest, and take it easy until you feel better.",
+    "Don't give medicine that stops diarrhea to a child.",
+    "Wash your hands often so others don't catch it."
+   ],
+   "watch": [
+    "Vomiting that lasts more than 2 days",
+    "Diarrhea that lasts more than 7 days",
+    "Can't keep fluids down",
+    "Blood in the poop"
+   ],
+   "sources": [
+    {
+     "name": "NHS: Diarrhoea and vomiting",
+     "url": "https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/"
+    }
+   ]
+  }
+ }
+]

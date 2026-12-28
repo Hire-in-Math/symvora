@@ -1,5 +1,5 @@
 // Local preview: npm run preview, then open http://localhost:8888
-// Serves the site with a canned answer in place of the AI.
+// The built-in guide answers, as it does live. Start with AI=1 to try the AI path with a canned reply.
 import { createServer } from "node:http"
 import { readFile } from "node:fs/promises"
 import { extname, join, normalize } from "node:path"
@@ -28,6 +28,7 @@ createServer(async (req, res) => {
     try { readRequest(JSON.parse(raw)) } catch (e) { return send(400, { error: e instanceof BadRequest ? e.message : "Bad request" }) }
     return setTimeout(() => send(200, canned), 900)
   }
+  if (url.pathname === "/api/check") return send(200, { ai: process.env.AI === "1" })
   try {
     const file = join(root, normalize(url.pathname === "/" ? "/index.html" : url.pathname))
     if (!file.startsWith(root)) throw new Error("outside root")
