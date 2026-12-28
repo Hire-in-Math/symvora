@@ -5,6 +5,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -18,7 +19,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
@@ -64,6 +64,9 @@ import com.symvora.app.ui.theme.Type
 
 private val Ink = Color(0xFF10302A)
 
+/** Room the title, search box and status bar take above the body map. */
+private val ABOVE_MAP = 180.dp
+
 @Composable
 fun Home(model: SymvoraViewModel) {
     val paint = LocalPaint.current
@@ -75,35 +78,38 @@ fun Home(model: SymvoraViewModel) {
 
     Frame(band = { TabBar(Tab.Check, model::open) }) {
         Column(Modifier.fillMaxSize()) {
-            Column(
+            BoxWithConstraints(
                 Modifier.weight(1f).fillMaxWidth().drawBehind {
                     // The clinic wall: pale above, painted below, with the yellow line between.
                     val line = size.height * 0.62f
                     drawRect(paint.stripe, Offset(0f, line), Size(size.width, 5.dp.toPx()))
                     drawRect(paint.paint, Offset(0f, line + 5.dp.toPx()), Size(size.width, size.height))
-                }.statusBarsPadding().verticalScroll(rememberScrollState()),
-                horizontalAlignment = Alignment.CenterHorizontally,
+                },
             ) {
-                Column(Modifier.widthIn(max = 560.dp).padding(horizontal = 22.dp)) {
-                    Spacer(Modifier.height(20.dp))
-                    Title("Where does it hurt?")
-                    SearchButton { searching = true }
-                    model.followUp()?.let { last ->
-                        Column(Modifier.padding(top = 14.dp).fillMaxWidth().clip(Card).background(paint.chalk).padding(16.dp)) {
-                            Text("How is it now?", style = Type.button, color = paint.ink)
-                            Text(last.title, Modifier.padding(bottom = 12.dp), style = Type.body, color = paint.ink, maxLines = 2, overflow = TextOverflow.Ellipsis)
-                            Feelings(model, last)
+                // The map grows to fill tall phones and scrolls on short ones.
+                val tall = maxHeight
+                Column(Modifier.fillMaxWidth().statusBarsPadding().verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Column(Modifier.widthIn(max = 560.dp).padding(horizontal = 22.dp)) {
+                        Spacer(Modifier.height(20.dp))
+                        Title("Where does it hurt?")
+                        SearchButton { searching = true }
+                        model.followUp()?.let { last ->
+                            Column(Modifier.padding(top = 14.dp).fillMaxWidth().clip(Card).background(paint.chalk).padding(16.dp)) {
+                                Text("How is it now?", style = Type.button, color = paint.ink)
+                                Text(last.title, Modifier.padding(bottom = 12.dp), style = Type.body, color = paint.ink, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                                Feelings(model, last)
+                            }
                         }
                     }
-                }
-                Row(Modifier.widthIn(max = 560.dp).fillMaxWidth().height(400.dp).padding(horizontal = 12.dp, vertical = 14.dp)) {
-                    Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.SpaceAround) {
-                        listOf("head", "chest", "limbs", "whole").forEach { id -> AreaPill(model, id, count(id)) { area = id } }
-                    }
-                    val chosen = guide.areas.map { it.id }.filter { it != "whole" && it != "skin" && count(it) > 0 }.toSet()
-                    BodyFigure(if (chosen.isEmpty() && draft.symptoms.isNotEmpty()) setOf("unwell") else chosen, Modifier.width(176.dp).fillMaxHeight()) { area = it }
-                    Column(Modifier.weight(1f).fillMaxHeight().padding(bottom = 60.dp), verticalArrangement = Arrangement.SpaceAround, horizontalAlignment = Alignment.End) {
-                        listOf("throat", "belly", "skin").forEach { id -> AreaPill(model, id, count(id)) { area = id } }
+                    Row(Modifier.widthIn(max = 560.dp).fillMaxWidth().height((tall - ABOVE_MAP).coerceIn(400.dp, 560.dp)).padding(horizontal = 12.dp, vertical = 14.dp)) {
+                        Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.SpaceAround) {
+                            listOf("head", "chest", "limbs", "whole").forEach { id -> AreaPill(model, id, count(id)) { area = id } }
+                        }
+                        val chosen = guide.areas.map { it.id }.filter { it != "whole" && it != "skin" && count(it) > 0 }.toSet()
+                        BodyFigure(if (chosen.isEmpty() && draft.symptoms.isNotEmpty()) setOf("unwell") else chosen, Modifier.weight(1.35f).fillMaxHeight()) { area = it }
+                        Column(Modifier.weight(1f).fillMaxHeight().padding(bottom = 60.dp), verticalArrangement = Arrangement.SpaceAround, horizontalAlignment = Alignment.End) {
+                            listOf("throat", "belly", "skin").forEach { id -> AreaPill(model, id, count(id)) { area = id } }
+                        }
                     }
                 }
             }
@@ -148,7 +154,7 @@ private fun AreaPill(model: SymvoraViewModel, id: String, count: Int, onClick: (
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(7.dp),
     ) {
-        Text(area.short.replace(", ", ",\n"), style = Type.small.copy(lineHeight = Type.small.fontSize * 1.15f), color = Ink, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
+        Text(area.short.replace(", ", ",\n"), Modifier.weight(1f, fill = false), style = Type.small.copy(lineHeight = Type.small.fontSize * 1.15f), color = Ink, fontWeight = FontWeight.SemiBold, textAlign = TextAlign.Center)
         if (count > 0) {
             Box(Modifier.size(23.dp).background(Ink, CircleShape), contentAlignment = Alignment.Center) {
                 Text("$count", style = Type.small.copy(lineHeight = Type.small.fontSize), color = Color.White, fontWeight = FontWeight.ExtraBold)
@@ -225,9 +231,10 @@ private fun SearchSheet(model: SymvoraViewModel, onClose: () -> Unit) {
             guide.symptoms.filter { it.id in said || it.name.contains(query, ignoreCase = true) }
         }
     }
-    val focus = remember { FocusRequester() }
-    LaunchedEffect(Unit) { focus.requestFocus() }
     Sheet(onClose) {
+        // Inside the sheet, so the text box exists by the time it is asked to take the keyboard.
+        val focus = remember { FocusRequester() }
+        LaunchedEffect(Unit) { focus.requestFocus() }
         TextBox(text, "Describe your symptoms", "For example: my throat hurts", Modifier.focusRequester(focus)) { text = it.take(300) }
         EmergencyNote(model.redFlags.emergencies(query))
         Soft(if (query.length < 2) "Common symptoms" else if (found.isEmpty()) "No match in the guide. You can still add your words." else "Tap what matches")

@@ -25,10 +25,12 @@ class MainActivity : ComponentActivity() {
                 Look.Light -> false
                 Look.Dark -> true
             }
-            LaunchedEffect(dark) {
+            // The answer has a coloured header, which needs white status icons in either theme.
+            val darkTop = dark || model.screen is Screen.Result
+            LaunchedEffect(darkTop) {
                 val clear = Color.TRANSPARENT
                 enableEdgeToEdge(
-                    statusBarStyle = if (dark) SystemBarStyle.dark(clear) else SystemBarStyle.light(clear, clear),
+                    statusBarStyle = if (darkTop) SystemBarStyle.dark(clear) else SystemBarStyle.light(clear, clear),
                     navigationBarStyle = SystemBarStyle.dark(clear), // It always sits on the green.
                 )
             }

@@ -18,7 +18,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.selection.toggleable
@@ -63,7 +62,7 @@ fun Result(model: SymvoraViewModel, id: String) {
     val links = LocalUriHandler.current
     var summary by remember { mutableStateOf(false) }
     var reporting by remember { mutableStateOf(false) }
-    Page(header = { ResultHeader(model, entry) }, band = { BandButton("Done", onClick = model::home) }) {
+    Page(header = { ResultHeader(model, entry) }, headerColor = paint.of(answer.urgency), band = { BandButton("Done", onClick = model::home) }) {
         if (answer.steps.isNotEmpty()) {
             Text("What to do now", style = Type.heading, color = paint.ink)
             Column(Modifier.padding(top = 14.dp), verticalArrangement = Arrangement.spacedBy(9.dp)) {
@@ -131,7 +130,7 @@ private fun ResultHeader(model: SymvoraViewModel, entry: Entry) {
     val answer = entry.answer
     val color = LocalPaint.current.of(answer.urgency)
     Box(Modifier.fillMaxWidth().background(color), contentAlignment = Alignment.TopCenter) {
-        Column(Modifier.widthIn(max = 560.dp).fillMaxWidth().statusBarsPadding().padding(start = 22.dp, end = 22.dp, top = 6.dp, bottom = 26.dp)) {
+        Column(Modifier.widthIn(max = 560.dp).fillMaxWidth().padding(start = 22.dp, end = 22.dp, top = 6.dp, bottom = 26.dp)) {
             Row(Modifier.offset(x = (-12).dp), verticalAlignment = Alignment.CenterVertically) {
                 RoundButton(R.drawable.ic_back, "Back", Color.White, onClick = model::back)
                 Text(model.guide.level(answer.urgency).label, style = Type.strong, color = Color.White)

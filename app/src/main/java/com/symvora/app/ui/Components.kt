@@ -95,11 +95,13 @@ fun Page(
     band: @Composable ColumnScope.() -> Unit,
     top: (@Composable () -> Unit)? = null,
     header: (@Composable () -> Unit)? = null,
+    headerColor: Color = Color.Transparent,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Frame(band) {
-        val clear = if (header == null) Modifier.statusBarsPadding() else Modifier
-        Column(Modifier.fillMaxSize().then(clear)) {
+        Column(Modifier.fillMaxSize()) {
+            // Keeps the page from sliding under the clock.
+            Spacer(Modifier.fillMaxWidth().background(headerColor).statusBarsPadding())
             top?.invoke()
             Column(Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()), horizontalAlignment = Alignment.CenterHorizontally) {
                 header?.invoke()
