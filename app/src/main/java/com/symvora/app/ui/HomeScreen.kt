@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
@@ -101,13 +102,20 @@ fun Home(model: SymvoraViewModel) {
                             }
                         }
                     }
-                    Row(Modifier.widthIn(max = 560.dp).fillMaxWidth().height((tall - ABOVE_MAP).coerceIn(400.dp, 560.dp)).padding(horizontal = 12.dp, vertical = 14.dp)) {
-                        Column(Modifier.weight(1f).fillMaxHeight(), verticalArrangement = Arrangement.SpaceAround) {
+                    Box(Modifier.widthIn(max = 560.dp).fillMaxWidth().height((tall - ABOVE_MAP).coerceIn(400.dp, 560.dp)).padding(horizontal = 12.dp, vertical = 14.dp)) {
+                        val chosen = guide.areas.map { it.id }.filter { it != "whole" && it != "skin" && count(it) > 0 }.toSet()
+                        BodyFigure(
+                            if (chosen.isEmpty() && draft.symptoms.isNotEmpty()) setOf("unwell") else chosen,
+                            Modifier.align(Alignment.Center).width(190.dp).fillMaxHeight(),
+                        ) { area = it }
+                        Column(Modifier.align(Alignment.CenterStart).widthIn(max = 118.dp).fillMaxHeight(), verticalArrangement = Arrangement.SpaceAround) {
                             listOf("head", "chest", "limbs", "whole").forEach { id -> AreaPill(model, id, count(id)) { area = id } }
                         }
-                        val chosen = guide.areas.map { it.id }.filter { it != "whole" && it != "skin" && count(it) > 0 }.toSet()
-                        BodyFigure(if (chosen.isEmpty() && draft.symptoms.isNotEmpty()) setOf("unwell") else chosen, Modifier.weight(1.35f).fillMaxHeight()) { area = it }
-                        Column(Modifier.weight(1f).fillMaxHeight().padding(bottom = 60.dp), verticalArrangement = Arrangement.SpaceAround, horizontalAlignment = Alignment.End) {
+                        Column(
+                            Modifier.align(Alignment.CenterEnd).widthIn(max = 118.dp).fillMaxHeight().padding(bottom = 60.dp),
+                            verticalArrangement = Arrangement.SpaceAround,
+                            horizontalAlignment = Alignment.End,
+                        ) {
                             listOf("throat", "belly", "skin").forEach { id -> AreaPill(model, id, count(id)) { area = id } }
                         }
                     }

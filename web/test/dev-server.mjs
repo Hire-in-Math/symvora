@@ -18,6 +18,7 @@ const canned = {
   steps: ["Take small sips of clean water or oral rehydration solution.", "Rest, and don't eat until the vomiting settles.", "Arrange to see a doctor or clinic today or tomorrow."],
   watch: ["Pain that becomes severe or moves to the lower right side", "Blood in vomit or stool", "No urine for 8 hours"],
 }
+const port = process.env.PORT ?? 8888
 createServer(async (req, res) => {
   const send = (status, body) => res.writeHead(status, { "content-type": "application/json" }).end(JSON.stringify(body))
   const url = new URL(req.url, "http://localhost")
@@ -35,4 +36,4 @@ createServer(async (req, res) => {
     const data = await readFile(file)
     res.writeHead(200, { "content-type": types[extname(file)] ?? "application/octet-stream" }).end(data)
   } catch { res.writeHead(404).end("Not found") }
-}).listen(8888, () => console.log("http://localhost:8888"))
+}).listen(port, () => console.log(`http://localhost:${port}`))
