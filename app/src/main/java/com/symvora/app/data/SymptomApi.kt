@@ -9,6 +9,7 @@ import okhttp3.OkHttpClient
 import okhttp3.Request
 import okhttp3.RequestBody.Companion.toRequestBody
 import okhttp3.Response
+import org.json.JSONArray
 import org.json.JSONException
 import org.json.JSONObject
 import java.io.IOException
@@ -20,8 +21,11 @@ import kotlin.coroutines.resumeWithException
 class ApiException(message: String) : Exception(message)
 
 interface SymptomApi {
+    /** Whether the server has an AI to ask. Without one, the built-in guide answers alone. */
+    suspend fun hasAi(): Boolean
+
     /** Returns null when the server recognised a crisis instead of a symptom. */
-    suspend fun check(symptoms: String, age: Age?, duration: Duration?, severity: Severity?): Answer?
+    suspend fun check(symptoms: String, input: Input): Answer?
     suspend fun report(reason: String, answer: Answer)
 }
 
@@ -37,14 +41,17 @@ class HttpSymptomApi(private val server: String) : SymptomApi {
         .callTimeout(75, TimeUnit.SECONDS)
         .build()
 
-    override suspend fun check(symptoms: String, age: Age?, duration: Duration?, severity: Severity?): Answer? {
+    override suspend fun hasAi(): Boolean = send(Request.Builder().url("$server/api/check").build()).optBoolean("ai")
+
+    override suspend fun check(symptoms: String, input: Input): Answer? {
         val json = post(
             "/api/check",
             JSONObject()
                 .put("symptoms", symptoms)
-                .putOpt("age", age?.key)
-                .putOpt("duration", duration?.key)
-                .putOpt("severity", severity?.key),
+                .put("age", input.age)
+                .put("extras", JSONArray(input.extras))
+                .putOpt("duration", input.duration)
+                .putOpt("severity", input.severity),
         )
         if (json.optBoolean("crisis")) return null
         return try {
@@ -60,11 +67,10 @@ class HttpSymptomApi(private val server: String) : SymptomApi {
         post("/api/report", JSONObject().put("reason", reason).put("answer", answer.toJson().toString()))
     }
 
-    private suspend fun post(path: String, body: JSONObject): JSONObject {
-        val request = Request.Builder()
-            .url(server + path)
-            .post(body.toString().toRequestBody("application/json".toMediaType()))
-            .build()
+    private suspend fun post(path: String, body: JSONObject) =
+        send(Request.Builder().url(server + path).post(body.toString().toRequestBody("application/json".toMediaType())).build())
+
+    private suspend fun send(request: Request): JSONObject {
         val (code, text) = try {
             client.newCall(request).read()
         } catch (e: IOException) {

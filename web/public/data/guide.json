@@ -1,0 +1,1891 @@
+{
+ "about": "General information based on NHS (UK) and WHO advice. Not a diagnosis.",
+ "ages": [
+  {
+   "id": "newborn",
+   "name": "Baby under 3 months"
+  },
+  {
+   "id": "baby",
+   "name": "Baby, 3 to 12 months"
+  },
+  {
+   "id": "child",
+   "name": "Child, 1 to 12"
+  },
+  {
+   "id": "teen",
+   "name": "Teen, 13 to 17"
+  },
+  {
+   "id": "adult",
+   "name": "Adult"
+  },
+  {
+   "id": "older",
+   "name": "Adult over 65"
+  }
+ ],
+ "durations": [
+  {
+   "id": "d1",
+   "name": "Today or yesterday"
+  },
+  {
+   "id": "d4",
+   "name": "2 to 4 days"
+  },
+  {
+   "id": "d7",
+   "name": "5 to 7 days"
+  },
+  {
+   "id": "w3",
+   "name": "1 to 3 weeks"
+  },
+  {
+   "id": "long",
+   "name": "More than 3 weeks"
+  }
+ ],
+ "severities": [
+  {
+   "id": "mild",
+   "name": "Mild",
+   "hint": "I can do normal things"
+  },
+  {
+   "id": "moderate",
+   "name": "Moderate",
+   "hint": "It gets in the way"
+  },
+  {
+   "id": "severe",
+   "name": "Severe",
+   "hint": "I can't do normal things"
+  }
+ ],
+ "extras": [
+  {
+   "id": "pregnant",
+   "name": "Pregnant"
+  },
+  {
+   "id": "immune",
+   "name": "Weakened immune system"
+  },
+  {
+   "id": "longterm",
+   "name": "Long-term illness, like diabetes or heart disease"
+  }
+ ],
+ "areas": [
+  {
+   "id": "head",
+   "name": "Head",
+   "short": "Head"
+  },
+  {
+   "id": "throat",
+   "name": "Nose and throat",
+   "short": "Nose, throat"
+  },
+  {
+   "id": "chest",
+   "name": "Chest",
+   "short": "Chest"
+  },
+  {
+   "id": "belly",
+   "name": "Belly",
+   "short": "Belly"
+  },
+  {
+   "id": "limbs",
+   "name": "Back, arms and legs",
+   "short": "Back, arms, legs"
+  },
+  {
+   "id": "skin",
+   "name": "Skin",
+   "short": "Skin"
+  },
+  {
+   "id": "whole",
+   "name": "Whole body",
+   "short": "Whole body"
+  }
+ ],
+ "levels": {
+  "emergency": {
+   "label": "Emergency",
+   "short": "Now",
+   "headline": "Get emergency help now.",
+   "steps": [
+    "Call your local emergency number, or have someone take you to the nearest hospital now.",
+    "Don't drive yourself.",
+    "Bring any medicines you take."
+   ]
+  },
+  "urgent": {
+   "label": "Get care within a day",
+   "short": "Soon",
+   "headline": "See a doctor or health worker within a day.",
+   "steps": [
+    "See a doctor, clinic or health worker today or tomorrow. Bring any medicines you take."
+   ]
+  },
+  "routine": {
+   "label": "Book a visit",
+   "short": "Visit",
+   "headline": "Book a visit with a doctor or health worker.",
+   "steps": [
+    "Book a visit in the next few days, sooner if it gets worse."
+   ]
+  },
+  "self_care": {
+   "label": "Care at home",
+   "short": "Home",
+   "headline": "You can usually look after this at home.",
+   "steps": []
+  }
+ },
+ "everyone": [
+  "breath",
+  "chest",
+  "confused",
+  "blue"
+ ],
+ "signs": {
+  "breath": {
+   "level": "emergency",
+   "text": "Struggling to breathe, or too breathless to talk"
+  },
+  "chest": {
+   "level": "emergency",
+   "text": "Chest pain or pressure"
+  },
+  "confused": {
+   "level": "emergency",
+   "text": "Confused, very drowsy or hard to wake"
+  },
+  "blue": {
+   "level": "emergency",
+   "text": "Blue, grey or very pale lips, tongue or skin"
+  },
+  "stiff_neck": {
+   "level": "emergency",
+   "text": "Stiff neck, or bright light hurts the eyes"
+  },
+  "rash_glass": {
+   "level": "emergency",
+   "text": "A rash that doesn't fade when you press a clear glass on it"
+  },
+  "seizure": {
+   "level": "emergency",
+   "text": "A fit or seizure"
+  },
+  "stroke": {
+   "level": "emergency",
+   "text": "Weak or numb on one side, a drooping face or slurred speech"
+  },
+  "sudden_headache": {
+   "level": "emergency",
+   "text": "The headache came on suddenly and is the worst ever"
+  },
+  "head_injury": {
+   "level": "emergency",
+   "text": "A hit to the head in the last 3 months"
+  },
+  "sight_loss": {
+   "level": "emergency",
+   "text": "Sudden loss of sight"
+  },
+  "swallow": {
+   "level": "emergency",
+   "text": "Can't swallow, drooling, or a high-pitched sound when breathing in"
+  },
+  "vomit_blood": {
+   "level": "emergency",
+   "text": "Vomit that is bloody, green or looks like coffee grounds"
+  },
+  "black_stool": {
+   "level": "emergency",
+   "text": "Black, sticky poop or a lot of blood from the bottom"
+  },
+  "sudden_belly": {
+   "level": "emergency",
+   "text": "Stomach pain that came on suddenly and is severe"
+  },
+  "lower_right": {
+   "level": "emergency",
+   "text": "Pain that has moved to the lower right of the belly"
+  },
+  "blocked": {
+   "level": "emergency",
+   "text": "Can't pee at all, or can't poop or pass gas at all"
+  },
+  "legs": {
+   "level": "emergency",
+   "text": "Numb or weak legs, numbness between the legs, or new trouble peeing or pooping"
+  },
+  "accident": {
+   "level": "emergency",
+   "text": "It started after a serious fall or crash"
+  },
+  "allergy": {
+   "level": "emergency",
+   "text": "Swelling of the face, lips, tongue or throat"
+  },
+  "poison": {
+   "level": "emergency",
+   "text": "May have swallowed something poisonous"
+  },
+  "cough_blood": {
+   "level": "urgent",
+   "text": "Coughing up blood"
+  },
+  "blood_stool": {
+   "level": "urgent",
+   "text": "Some blood in the poop"
+  },
+  "dry": {
+   "level": "urgent",
+   "text": "Peeing very little, dry mouth, sunken eyes or no tears"
+  },
+  "no_fluids": {
+   "level": "urgent",
+   "text": "Can't keep any fluids down"
+  },
+  "very_hot": {
+   "level": "urgent",
+   "text": "A temperature of 39°C (102°F) or higher"
+  },
+  "mosquito": {
+   "level": "urgent",
+   "text": "Lives in, or has just visited, a place with malaria or dengue"
+  },
+  "eye_pain": {
+   "level": "urgent",
+   "text": "Eye pain, light hurts the eye, or a change in sight"
+  },
+  "ear_bad": {
+   "level": "urgent",
+   "text": "Swelling around the ear, fluid coming out, or hearing loss"
+  },
+  "kidney": {
+   "level": "urgent",
+   "text": "Pain in the back under the ribs, or blood in the pee"
+  },
+  "rash_bad": {
+   "level": "urgent",
+   "text": "The rash is painful, blistering, or in the mouth or on the eyes"
+  },
+  "neck_swollen": {
+   "level": "urgent",
+   "text": "The side of the neck is swollen and painful"
+  }
+ },
+ "care": {
+  "rest": {
+   "text": "Rest, and take it easy until you feel better."
+  },
+  "drink": {
+   "text": "Drink plenty of fluids. Pale yellow pee means you're getting enough.",
+   "notAges": [
+    "newborn",
+    "baby"
+   ]
+  },
+  "feed": {
+   "text": "Keep breast or bottle feeding. Offer smaller feeds more often.",
+   "ages": [
+    "newborn",
+    "baby"
+   ]
+  },
+  "fever_med": {
+   "text": "If the fever is uncomfortable, paracetamol (acetaminophen) can help. Follow the label.",
+   "ages": [
+    "adult",
+    "older"
+   ]
+  },
+  "fever_med_child": {
+   "text": "If they're upset by the fever, children's paracetamol (acetaminophen) can help. Follow the label for their age and weight. Never give aspirin to anyone under 16.",
+   "ages": [
+    "child",
+    "teen"
+   ]
+  },
+  "no_nsaid": {
+   "text": "Don't take ibuprofen or aspirin until dengue is ruled out. They can cause bleeding.",
+   "signs": [
+    "mosquito"
+   ]
+  },
+  "test": {
+   "text": "Ask for a malaria test today. Malaria can become dangerous within 24 hours.",
+   "signs": [
+    "mosquito"
+   ],
+   "first": true
+  },
+  "light": {
+   "text": "Keep the room comfortable and wear light clothes.",
+   "ages": [
+    "teen",
+    "adult",
+    "older"
+   ]
+  },
+  "light_child": {
+   "text": "Dress them lightly and check on them through the night. Don't sponge them with water.",
+   "ages": [
+    "newborn",
+    "baby",
+    "child"
+   ]
+  },
+  "home": {
+   "text": "Stay home and away from others while you have a fever."
+  },
+  "honey": {
+   "text": "Try a warm drink with lemon and honey.",
+   "notAges": [
+    "newborn",
+    "baby"
+   ]
+  },
+  "smoke": {
+   "text": "Stay away from smoke and dusty air."
+  },
+  "gargle": {
+   "text": "Gargle with warm salty water.",
+   "ages": [
+    "teen",
+    "adult",
+    "older"
+   ]
+  },
+  "soft": {
+   "text": "Eat cool or soft foods.",
+   "notAges": [
+    "newborn"
+   ]
+  },
+  "hands": {
+   "text": "Wash your hands often so others don't catch it."
+  },
+  "tissue": {
+   "text": "Sneeze into a tissue and throw it away."
+  },
+  "quiet": {
+   "text": "Rest somewhere quiet, and take a break from screens."
+  },
+  "meals": {
+   "text": "Eat regular meals. Skipping them can make a headache worse.",
+   "notAges": [
+    "newborn",
+    "baby"
+   ]
+  },
+  "pain_med": {
+   "text": "A common pain reliever like paracetamol (acetaminophen) can help. Follow the label.",
+   "ages": [
+    "adult",
+    "older"
+   ]
+  },
+  "pain_med_child": {
+   "text": "Children's paracetamol (acetaminophen) can ease pain. Follow the label for their age and weight. Never give aspirin to anyone under 16.",
+   "ages": [
+    "child",
+    "teen"
+   ]
+  },
+  "lie": {
+   "text": "Lie down until the dizziness passes, then get up slowly."
+  },
+  "no_drive": {
+   "text": "Don't drive or climb while you feel dizzy.",
+   "ages": [
+    "teen",
+    "adult",
+    "older"
+   ]
+  },
+  "sips": {
+   "text": "Take small sips of water often. Oral rehydration salts help replace what you lose. Follow the packet.",
+   "notAges": [
+    "newborn",
+    "baby"
+   ]
+  },
+  "no_juice": {
+   "text": "Skip fruit juice and fizzy drinks. They can make diarrhea worse.",
+   "notAges": [
+    "newborn",
+    "baby"
+   ]
+  },
+  "no_stop": {
+   "text": "Don't give medicine that stops diarrhea to a child.",
+   "ages": [
+    "newborn",
+    "baby",
+    "child"
+   ]
+  },
+  "plain": {
+   "text": "Eat when you feel able. Leave out fatty and spicy food.",
+   "notAges": [
+    "newborn"
+   ]
+  },
+  "small_meals": {
+   "text": "Eat smaller meals, and don't eat in the 3 to 4 hours before bed.",
+   "notAges": [
+    "newborn",
+    "baby"
+   ]
+  },
+  "upright": {
+   "text": "Stay upright after eating, and avoid food that sets it off.",
+   "notAges": [
+    "newborn",
+    "baby"
+   ]
+  },
+  "fibre": {
+   "text": "Eat more fruit, vegetables and whole grains, and drink more water.",
+   "notAges": [
+    "newborn",
+    "baby"
+   ]
+  },
+  "walk": {
+   "text": "Move a little every day. Even a short walk helps.",
+   "notAges": [
+    "newborn",
+    "baby"
+   ]
+  },
+  "active": {
+   "text": "Keep moving gently. Long rest in bed makes back pain last longer.",
+   "notAges": [
+    "newborn",
+    "baby"
+   ]
+  },
+  "warm": {
+   "text": "Hold something warm, wrapped in a cloth, on the sore spot."
+  },
+  "ear_dry": {
+   "text": "Keep water out of the ear and don't put anything inside it."
+  },
+  "eye_clean": {
+   "text": "Wipe the eye gently with clean cotton and cooled boiled water."
+  },
+  "eye_share": {
+   "text": "Don't share towels or pillows, and don't wear contact lenses."
+  },
+  "pee_drink": {
+   "text": "Drink enough that your pee stays pale. Skip coffee and alcohol.",
+   "ages": [
+    "teen",
+    "adult",
+    "older"
+   ]
+  },
+  "cool_skin": {
+   "text": "Keep the skin cool and try not to scratch."
+  },
+  "new_thing": {
+   "text": "Stop using any new soap, cream or food that came before the rash."
+  },
+  "sleep": {
+   "text": "Keep regular sleep times, and cut down on caffeine and alcohol.",
+   "ages": [
+    "teen",
+    "adult",
+    "older"
+   ]
+  }
+ },
+ "symptoms": [
+  {
+   "id": "fever",
+   "name": "Fever",
+   "areas": [
+    "whole"
+   ],
+   "match": "fever|feverish|high temp\\w*|temperature|burning up|chills|shiver\\w*",
+   "signs": [
+    "stiff_neck",
+    "rash_glass",
+    "seizure",
+    "very_hot",
+    "dry",
+    "mosquito"
+   ],
+   "care": [
+    "test",
+    "no_nsaid",
+    "feed",
+    "drink",
+    "fever_med",
+    "fever_med_child",
+    "light",
+    "light_child",
+    "home"
+   ],
+   "usual": "Most fevers go away in 1 to 4 days.",
+   "visit": [
+    "It keeps coming back"
+   ],
+   "urgent": [
+    "Fever that lasts 5 days or more",
+    "It gets worse, or doesn't improve with care at home",
+    "A rash as well as the fever"
+   ],
+   "source": {
+    "name": "NHS: Fever in adults",
+    "url": "https://www.nhs.uk/symptoms/fever-in-adults/"
+   }
+  },
+  {
+   "id": "tired",
+   "name": "Tiredness",
+   "areas": [
+    "whole"
+   ],
+   "match": "tired\\w*|exhaust\\w*|fatigue\\w*|no energy|worn out|weak(ness)?",
+   "signs": [],
+   "care": [
+    "rest",
+    "sleep",
+    "drink",
+    "walk",
+    "feed"
+   ],
+   "usual": "Tiredness after poor sleep, stress or a virus usually lifts within a week or two.",
+   "visit": [
+    "Tired for more than a few weeks",
+    "Losing weight without trying",
+    "It stops you doing daily things"
+   ],
+   "urgent": [
+    "You're too weak to get out of bed",
+    "A new high fever"
+   ]
+  },
+  {
+   "id": "body_aches",
+   "name": "Muscle or joint pain",
+   "areas": [
+    "limbs",
+    "whole"
+   ],
+   "match": "(body|muscle|joint|leg|arm|knee|shoulder)s? (is |are )?(ach\\w*|pain\\w*|sore|hurt\\w*)|ach(y|ing) (all over|body|muscles)|body ?aches?",
+   "signs": [
+    "accident"
+   ],
+   "care": [
+    "rest",
+    "warm",
+    "pain_med",
+    "pain_med_child",
+    "drink",
+    "walk"
+   ],
+   "usual": "Aches from a virus or hard work usually ease within a week.",
+   "visit": [
+    "Pain that lasts more than 2 weeks",
+    "It stops you doing daily things"
+   ],
+   "urgent": [
+    "One joint is hot, red and swollen",
+    "One leg is swollen and painful"
+   ]
+  },
+  {
+   "id": "headache",
+   "name": "Headache",
+   "areas": [
+    "head"
+   ],
+   "match": "head ?aches?|migraines?|(my )?head (hurts|is pounding|is throbbing)|pain in (my )?head",
+   "signs": [
+    "sudden_headache",
+    "stroke",
+    "stiff_neck",
+    "head_injury",
+    "sight_loss",
+    "seizure"
+   ],
+   "care": [
+    "drink",
+    "quiet",
+    "pain_med",
+    "pain_med_child",
+    "meals",
+    "rest"
+   ],
+   "usual": "Most headaches go away on their own within hours.",
+   "visit": [
+    "Headaches that keep coming back",
+    "Home care isn't helping"
+   ],
+   "urgent": [
+    "Vomiting with the headache",
+    "It's worse when you cough, bend or exercise",
+    "Sore scalp, or jaw pain when eating"
+   ],
+   "source": {
+    "name": "NHS: Headaches",
+    "url": "https://www.nhs.uk/symptoms/headaches/"
+   }
+  },
+  {
+   "id": "dizziness",
+   "name": "Dizziness",
+   "areas": [
+    "head",
+    "whole"
+   ],
+   "match": "dizz\\w*|light ?headed\\w*|vertigo|room (is )?spinning|unsteady",
+   "signs": [
+    "stroke",
+    "sudden_headache",
+    "head_injury",
+    "black_stool"
+   ],
+   "care": [
+    "lie",
+    "drink",
+    "feed",
+    "no_drive",
+    "rest"
+   ],
+   "usual": "Dizziness usually goes away on its own.",
+   "visit": [
+    "It won't go away or keeps coming back",
+    "Ringing in the ears or trouble hearing"
+   ],
+   "urgent": [
+    "Fainting",
+    "A racing or uneven heartbeat"
+   ],
+   "source": {
+    "name": "NHS: Dizziness",
+    "url": "https://www.nhs.uk/symptoms/dizziness/"
+   }
+  },
+  {
+   "id": "earache",
+   "name": "Earache",
+   "areas": [
+    "head"
+   ],
+   "match": "ear ?aches?|ears? (hurts?|pain|infection)|pain in (my |the |his |her )?ears?",
+   "signs": [
+    "ear_bad",
+    "very_hot"
+   ],
+   "care": [
+    "pain_med",
+    "pain_med_child",
+    "warm",
+    "ear_dry"
+   ],
+   "usual": "Most earaches get better on their own in 2 to 3 days.",
+   "visit": [
+    "Earaches that keep coming back"
+   ],
+   "urgent": [
+    "Pain that lasts more than 3 days",
+    "Fluid from the ear, or hearing changes",
+    "Swelling around the ear"
+   ],
+   "source": {
+    "name": "NHS: Earache",
+    "url": "https://www.nhs.uk/symptoms/earache/"
+   }
+  },
+  {
+   "id": "red_eye",
+   "name": "Red or sore eye",
+   "areas": [
+    "head"
+   ],
+   "match": "(red|pink|sore|itchy|sticky|watery) eyes?|eyes? (is |are )?(red|sore|itchy|sticky|hurts?|watery)|conjunctivitis",
+   "signs": [
+    "eye_pain",
+    "sight_loss"
+   ],
+   "care": [
+    "eye_clean",
+    "eye_share",
+    "hands"
+   ],
+   "usual": "A red, gritty eye usually clears within 2 weeks.",
+   "visit": [
+    "It hasn't cleared after 2 weeks"
+   ],
+   "urgent": [
+    "Pain in the eye, or light hurts it",
+    "Any change in sight",
+    "One eye becomes very red"
+   ],
+   "source": {
+    "name": "NHS: Conjunctivitis",
+    "url": "https://www.nhs.uk/conditions/conjunctivitis/"
+   }
+  },
+  {
+   "id": "sore_throat",
+   "name": "Sore throat",
+   "areas": [
+    "throat"
+   ],
+   "match": "(sore|scratchy|painful|itchy|dry) throat|throat (is |really )?(hurts?|sore|pain\\w*)|hurts to swallow|tonsil\\w*",
+   "signs": [
+    "swallow",
+    "very_hot",
+    "dry",
+    "neck_swollen"
+   ],
+   "care": [
+    "gargle",
+    "drink",
+    "soft",
+    "pain_med",
+    "pain_med_child",
+    "smoke",
+    "rest"
+   ],
+   "usual": "Sore throats usually get better within a week.",
+   "visit": [
+    "No better after a week",
+    "Sore throats that keep coming back",
+    "A lump in the mouth or neck"
+   ],
+   "urgent": [
+    "A very high fever, or feeling hot and shivery",
+    "Peeing less than usual",
+    "Pain that quickly gets worse"
+   ],
+   "source": {
+    "name": "NHS: Sore throat",
+    "url": "https://www.nhs.uk/symptoms/sore-throat/"
+   }
+  },
+  {
+   "id": "runny_nose",
+   "name": "Runny or blocked nose",
+   "areas": [
+    "throat"
+   ],
+   "match": "(runny|stuffy|blocked|congested|stuffed)( up)? nose|nose (is )?(runny|running|blocked|stuffy)|congest\\w*|sneez\\w*|sniffles|sinus\\w*",
+   "signs": [],
+   "care": [
+    "rest",
+    "drink",
+    "feed",
+    "tissue",
+    "hands"
+   ],
+   "usual": "Colds usually clear up in 1 to 2 weeks.",
+   "visit": [
+    "No better after 10 days"
+   ],
+   "urgent": [
+    "Symptoms suddenly get worse",
+    "A high fever that lasts"
+   ]
+  },
+  {
+   "id": "cough",
+   "name": "Cough",
+   "areas": [
+    "throat",
+    "chest"
+   ],
+   "match": "cough\\w*|phlegm|mucus",
+   "signs": [
+    "cough_blood",
+    "neck_swollen",
+    "very_hot"
+   ],
+   "care": [
+    "rest",
+    "honey",
+    "drink",
+    "feed",
+    "smoke",
+    "hands"
+   ],
+   "usual": "Most coughs clear up within 3 to 4 weeks.",
+   "visit": [
+    "A cough for more than 3 weeks",
+    "Losing weight without trying"
+   ],
+   "urgent": [
+    "The cough quickly gets worse",
+    "It gets harder to breathe",
+    "Coughing up blood"
+   ],
+   "source": {
+    "name": "NHS: Cough",
+    "url": "https://www.nhs.uk/symptoms/cough/"
+   }
+  },
+  {
+   "id": "chest_pain",
+   "name": "Chest pain",
+   "areas": [
+    "chest"
+   ],
+   "match": "chest (is )?(pains?|hurts?|pressure|tight\\w*|heavy)|(pain|pressure|tightness) in (my |the |his |her )?chest",
+   "signs": [],
+   "care": [],
+   "alarm": true
+  },
+  {
+   "id": "breathless",
+   "name": "Trouble breathing",
+   "areas": [
+    "chest"
+   ],
+   "match": "(can'?t|cannot|hard to|trouble|difficulty|struggl\\w*( to)?) breath\\w*|short(ness)? of breath|breathless\\w*|wheez\\w*",
+   "signs": [],
+   "care": [],
+   "alarm": true
+  },
+  {
+   "id": "heartburn",
+   "name": "Heartburn",
+   "areas": [
+    "chest",
+    "belly"
+   ],
+   "match": "heart ?burn|acid reflux|indigestion|burning (in|after|when) .{0,12}(chest|stomach|eat\\w*|meals?)",
+   "signs": [
+    "vomit_blood",
+    "black_stool",
+    "swallow"
+   ],
+   "care": [
+    "small_meals",
+    "upright",
+    "plain",
+    "smoke"
+   ],
+   "usual": "Heartburn is common after big, fatty or spicy meals.",
+   "visit": [
+    "Heartburn on most days for 3 weeks",
+    "Food getting stuck in the throat",
+    "Losing weight without trying"
+   ],
+   "urgent": [
+    "Being sick again and again",
+    "Pain that spreads to the arm, jaw or back"
+   ],
+   "source": {
+    "name": "NHS: Heartburn and acid reflux",
+    "url": "https://www.nhs.uk/conditions/heartburn-and-acid-reflux/"
+   }
+  },
+  {
+   "id": "stomach_pain",
+   "name": "Stomach pain",
+   "areas": [
+    "belly"
+   ],
+   "match": "(stomach|belly|tummy|abdom\\w*|gut) ?(is )?(aches?|pains?|hurts?|cramps?|sore)|(pain|cramps?) in (my |the |his |her )?(stomach|belly|tummy|abdomen)|cramps",
+   "signs": [
+    "sudden_belly",
+    "lower_right",
+    "vomit_blood",
+    "black_stool",
+    "blocked",
+    "rash_glass",
+    "blood_stool"
+   ],
+   "care": [
+    "sips",
+    "plain",
+    "warm",
+    "rest",
+    "feed"
+   ],
+   "usual": "Most stomach pain is caused by gas, indigestion or a bug, and passes in a day or two.",
+   "visit": [
+    "Pain or bloating that keeps coming back",
+    "A lump in the belly"
+   ],
+   "urgent": [
+    "Pain that suddenly gets worse",
+    "Blood in the poop",
+    "Vomiting or diarrhea that lasts more than a few days"
+   ],
+   "source": {
+    "name": "NHS: Stomach ache",
+    "url": "https://www.nhs.uk/symptoms/stomach-ache/"
+   }
+  },
+  {
+   "id": "vomiting",
+   "name": "Vomiting",
+   "areas": [
+    "belly"
+   ],
+   "match": "vomit\\w*|throw(ing|n)? up|threw up|puk(e|ed|ing)|nause\\w*|being sick|feel(ing)? sick to",
+   "signs": [
+    "vomit_blood",
+    "sudden_belly",
+    "stiff_neck",
+    "poison",
+    "no_fluids",
+    "dry"
+   ],
+   "care": [
+    "sips",
+    "feed",
+    "plain",
+    "rest",
+    "hands",
+    "no_juice"
+   ],
+   "usual": "Vomiting usually stops within 1 to 2 days.",
+   "visit": [
+    "It keeps coming back"
+   ],
+   "urgent": [
+    "Vomiting that lasts more than 2 days",
+    "Can't keep fluids down",
+    "Peeing very little"
+   ],
+   "source": {
+    "name": "NHS: Diarrhoea and vomiting",
+    "url": "https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/"
+   }
+  },
+  {
+   "id": "diarrhea",
+   "name": "Diarrhea",
+   "areas": [
+    "belly"
+   ],
+   "match": "diarrh\\w*|loose (stools?|poop)|watery (stools?|poop)|the runs",
+   "signs": [
+    "black_stool",
+    "vomit_blood",
+    "blood_stool",
+    "no_fluids",
+    "dry"
+   ],
+   "care": [
+    "sips",
+    "feed",
+    "no_juice",
+    "no_stop",
+    "plain",
+    "hands"
+   ],
+   "usual": "Diarrhea usually stops within 5 to 7 days.",
+   "visit": [
+    "It keeps coming back"
+   ],
+   "urgent": [
+    "Diarrhea that lasts more than 7 days",
+    "Blood in the poop",
+    "Peeing very little"
+   ],
+   "source": {
+    "name": "NHS: Diarrhoea and vomiting",
+    "url": "https://www.nhs.uk/symptoms/diarrhoea-and-vomiting/"
+   }
+  },
+  {
+   "id": "constipation",
+   "name": "Constipation",
+   "areas": [
+    "belly"
+   ],
+   "match": "constipat\\w*|can'?t poop|hard (stools?|poop)|haven'?t pooped",
+   "signs": [
+    "blocked",
+    "sudden_belly",
+    "black_stool",
+    "blood_stool"
+   ],
+   "care": [
+    "fibre",
+    "walk",
+    "feed",
+    "drink"
+   ],
+   "usual": "Changes to food and drink usually help within a few days to weeks.",
+   "visit": [
+    "Home care isn't helping",
+    "Tired all the time, or losing weight"
+   ],
+   "urgent": [
+    "Vomiting with a swollen belly",
+    "Blood in the poop"
+   ],
+   "source": {
+    "name": "NHS: Constipation",
+    "url": "https://www.nhs.uk/conditions/constipation/"
+   }
+  },
+  {
+   "id": "painful_pee",
+   "name": "Pain when peeing",
+   "areas": [
+    "belly"
+   ],
+   "match": "(burn\\w*|hurts?|pain\\w*|sting\\w*) .{0,14}(pee\\w*|urinat\\w*)|(pee|urine) .{0,8}(burns?|hurts?)|\\buti\\b|urinary|pee\\w* (a lot|often|all the time)",
+   "signs": [
+    "kidney",
+    "very_hot"
+   ],
+   "care": [
+    "pee_drink",
+    "drink",
+    "rest",
+    "pain_med",
+    "pain_med_child"
+   ],
+   "usual": "Mild cases can pass in a few days, but many need treatment.",
+   "visit": [
+    "You think you have a urine infection"
+   ],
+   "urgent": [
+    "Fever or shivering",
+    "Pain in the back under the ribs",
+    "No better within 2 days"
+   ],
+   "source": {
+    "name": "NHS: Urinary tract infections",
+    "url": "https://www.nhs.uk/conditions/urinary-tract-infections-utis/"
+   }
+  },
+  {
+   "id": "back_pain",
+   "name": "Back pain",
+   "areas": [
+    "limbs"
+   ],
+   "match": "back ?aches?|back (is )?(pains?|hurts?|sore|killing)|(pain|ache) in (my |the |his |her )?(lower |upper )?back",
+   "signs": [
+    "legs",
+    "accident"
+   ],
+   "care": [
+    "active",
+    "warm",
+    "walk"
+   ],
+   "usual": "Back pain usually improves within a few weeks.",
+   "visit": [
+    "No better after a few weeks",
+    "Pain that's worse at night",
+    "Pain between the shoulder blades"
+   ],
+   "urgent": [
+    "Feeling hot, shivery or unwell",
+    "Severe pain that quickly gets worse"
+   ],
+   "source": {
+    "name": "NHS: Back pain",
+    "url": "https://www.nhs.uk/conditions/back-pain/"
+   }
+  },
+  {
+   "id": "rash",
+   "name": "Rash",
+   "areas": [
+    "skin"
+   ],
+   "match": "rash\\w*|hives|itch(y|ing) skin|skin (is )?(itch\\w*|red|bumpy)|spots on (my |the |his |her )?skin",
+   "signs": [
+    "rash_glass",
+    "allergy",
+    "stiff_neck",
+    "rash_bad"
+   ],
+   "care": [
+    "cool_skin",
+    "new_thing",
+    "hands"
+   ],
+   "usual": "Many rashes clear up by themselves in a few days.",
+   "visit": [
+    "It hasn't cleared after a week",
+    "It keeps coming back"
+   ],
+   "urgent": [
+    "A fever as well as the rash",
+    "It spreads fast, or becomes painful"
+   ],
+   "source": {
+    "name": "NHS: Rashes in babies and children",
+    "url": "https://www.nhs.uk/symptoms/rashes-babies-and-children/"
+   }
+  }
+ ],
+ "rules": [
+  {
+   "level": "emergency",
+   "because": "Chest pain should be checked right away.",
+   "when": {
+    "any": [
+     "chest_pain"
+    ]
+   }
+  },
+  {
+   "level": "emergency",
+   "because": "Trouble breathing should be checked right away.",
+   "when": {
+    "any": [
+     "breathless"
+    ]
+   }
+  },
+  {
+   "level": "emergency",
+   "because": "A fever in a baby under 3 months can be serious.",
+   "when": {
+    "any": [
+     "fever"
+    ],
+    "ages": [
+     "newborn"
+    ]
+   }
+  },
+  {
+   "level": "urgent",
+   "because": "Babies under 3 months can get sick quickly.",
+   "when": {
+    "ages": [
+     "newborn"
+    ]
+   }
+  },
+  {
+   "level": "urgent",
+   "because": "Babies lose fluids fast, so this should be checked soon.",
+   "when": {
+    "any": [
+     "vomiting",
+     "diarrhea"
+    ],
+    "ages": [
+     "baby"
+    ]
+   }
+  },
+  {
+   "level": "urgent",
+   "because": "A fever in a baby should be checked soon.",
+   "when": {
+    "any": [
+     "fever"
+    ],
+    "ages": [
+     "baby"
+    ]
+   }
+  },
+  {
+   "level": "routine",
+   "because": "Babies should be seen if you're worried.",
+   "when": {
+    "ages": [
+     "baby"
+    ]
+   }
+  },
+  {
+   "level": "urgent",
+   "because": "It feels severe.",
+   "when": {
+    "severity": [
+     "severe"
+    ]
+   }
+  },
+  {
+   "level": "urgent",
+   "because": "A fever that lasts 5 days or more should be checked.",
+   "when": {
+    "any": [
+     "fever"
+    ],
+    "durations": [
+     "d7",
+     "w3",
+     "long"
+    ]
+   }
+  },
+  {
+   "level": "urgent",
+   "because": "Vomiting for more than 2 days can dry you out.",
+   "when": {
+    "any": [
+     "vomiting"
+    ],
+    "durations": [
+     "d4",
+     "d7",
+     "w3",
+     "long"
+    ]
+   }
+  },
+  {
+   "level": "urgent",
+   "because": "Diarrhea for more than 7 days should be checked.",
+   "when": {
+    "any": [
+     "diarrhea"
+    ],
+    "durations": [
+     "w3",
+     "long"
+    ]
+   }
+  },
+  {
+   "level": "urgent",
+   "because": "Earache for more than 2 to 3 days should be checked.",
+   "when": {
+    "any": [
+     "earache"
+    ],
+    "durations": [
+     "d4",
+     "d7",
+     "w3",
+     "long"
+    ]
+   }
+  },
+  {
+   "level": "urgent",
+   "because": "Pain when peeing that lasts more than 2 days usually needs treatment.",
+   "when": {
+    "any": [
+     "painful_pee"
+    ],
+    "durations": [
+     "d4",
+     "d7",
+     "w3",
+     "long"
+    ]
+   }
+  },
+  {
+   "level": "urgent",
+   "because": "A fever with pain when peeing can be a kidney infection.",
+   "when": {
+    "all": [
+     "fever",
+     "painful_pee"
+    ]
+   }
+  },
+  {
+   "level": "urgent",
+   "because": "Back pain with pain when peeing can be a kidney infection.",
+   "when": {
+    "all": [
+     "back_pain",
+     "painful_pee"
+    ]
+   }
+  },
+  {
+   "level": "urgent",
+   "because": "Pain when peeing should be checked sooner at this age.",
+   "when": {
+    "any": [
+     "painful_pee"
+    ],
+    "ages": [
+     "newborn",
+     "baby",
+     "child",
+     "teen",
+     "older"
+    ]
+   }
+  },
+  {
+   "level": "urgent",
+   "because": "A fever with a rash should be checked soon.",
+   "when": {
+    "all": [
+     "fever",
+     "rash"
+    ]
+   }
+  },
+  {
+   "level": "urgent",
+   "because": "A fever with back pain should be checked soon.",
+   "when": {
+    "all": [
+     "fever",
+     "back_pain"
+    ]
+   }
+  },
+  {
+   "level": "urgent",
+   "because": "A fever with earache should be checked soon.",
+   "when": {
+    "all": [
+     "fever",
+     "earache"
+    ]
+   }
+  },
+  {
+   "level": "urgent",
+   "because": "Vomiting with a headache should be checked soon.",
+   "when": {
+    "all": [
+     "headache",
+     "vomiting"
+    ]
+   }
+  },
+  {
+   "level": "urgent",
+   "because": "A headache with eye problems should be checked soon.",
+   "when": {
+    "all": [
+     "headache",
+     "red_eye"
+    ]
+   }
+  },
+  {
+   "level": "urgent",
+   "because": "In pregnancy, this should be checked soon.",
+   "when": {
+    "any": [
+     "stomach_pain",
+     "fever",
+     "painful_pee",
+     "headache",
+     "vomiting",
+     "back_pain"
+    ],
+    "extras": [
+     "pregnant"
+    ]
+   }
+  },
+  {
+   "level": "urgent",
+   "because": "With a weakened immune system, infections should be checked soon.",
+   "when": {
+    "any": [
+     "fever",
+     "sore_throat",
+     "painful_pee",
+     "vomiting",
+     "diarrhea",
+     "earache"
+    ],
+    "extras": [
+     "immune"
+    ]
+   }
+  },
+  {
+   "level": "urgent",
+   "because": "With a long-term illness, this should be checked soon.",
+   "when": {
+    "any": [
+     "fever",
+     "vomiting",
+     "diarrhea",
+     "painful_pee"
+    ],
+    "extras": [
+     "longterm"
+    ]
+   }
+  },
+  {
+   "level": "routine",
+   "because": "Pain when peeing often needs treatment.",
+   "when": {
+    "any": [
+     "painful_pee"
+    ]
+   }
+  },
+  {
+   "level": "routine",
+   "because": "In pregnancy, it's best to tell your health worker.",
+   "when": {
+    "extras": [
+     "pregnant"
+    ]
+   }
+  },
+  {
+   "level": "routine",
+   "because": "With a weakened immune system, it's best to get checked.",
+   "when": {
+    "extras": [
+     "immune"
+    ]
+   }
+  },
+  {
+   "level": "routine",
+   "because": "With a long-term illness, it's best to get checked.",
+   "when": {
+    "extras": [
+     "longterm"
+    ]
+   }
+  },
+  {
+   "level": "routine",
+   "because": "Older adults can get sick faster from this.",
+   "when": {
+    "any": [
+     "fever",
+     "vomiting",
+     "diarrhea",
+     "dizziness"
+    ],
+    "ages": [
+     "older"
+    ]
+   }
+  },
+  {
+   "level": "routine",
+   "because": "It has lasted longer than usual.",
+   "when": {
+    "any": [
+     "headache",
+     "dizziness",
+     "stomach_pain",
+     "rash"
+    ],
+    "durations": [
+     "d7",
+     "w3",
+     "long"
+    ]
+   }
+  },
+  {
+   "level": "routine",
+   "because": "It has lasted longer than usual.",
+   "when": {
+    "any": [
+     "sore_throat",
+     "runny_nose",
+     "tired",
+     "body_aches",
+     "constipation",
+     "red_eye"
+    ],
+    "durations": [
+     "w3",
+     "long"
+    ]
+   }
+  },
+  {
+   "level": "routine",
+   "because": "It has lasted longer than usual.",
+   "when": {
+    "any": [
+     "cough",
+     "heartburn",
+     "back_pain"
+    ],
+    "durations": [
+     "long"
+    ]
+   }
+  }
+ ],
+ "causes": [
+  {
+   "name": "Meningitis",
+   "why": "It's rare, but a stiff neck, light hurting the eyes or a rash that doesn't fade can be signs of it.",
+   "weight": 9,
+   "signs": [
+    "stiff_neck",
+    "rash_glass"
+   ]
+  },
+  {
+   "name": "Stroke",
+   "why": "Sudden weakness on one side, a drooping face or slurred speech can be signs of it.",
+   "weight": 9,
+   "signs": [
+    "stroke"
+   ]
+  },
+  {
+   "name": "Appendicitis",
+   "why": "Pain that moves to the lower right of the belly is the usual sign.",
+   "weight": 9,
+   "signs": [
+    "lower_right"
+   ]
+  },
+  {
+   "name": "Serious allergic reaction",
+   "why": "Swelling of the face, lips or throat can be a sign of it.",
+   "weight": 9,
+   "signs": [
+    "allergy"
+   ]
+  },
+  {
+   "name": "Heart or lung problem",
+   "why": "Chest pain or trouble breathing has many causes, and some are serious.",
+   "weight": 9,
+   "any": [
+    "chest_pain",
+    "breathless"
+   ],
+   "min": 1
+  },
+  {
+   "name": "Malaria or dengue",
+   "why": "Both are spread by mosquitoes and start with a fever. A quick test can tell.",
+   "weight": 8,
+   "all": [
+    "fever"
+   ],
+   "signs": [
+    "mosquito"
+   ]
+  },
+  {
+   "name": "Kidney infection",
+   "why": "Pain when peeing with a fever or back pain can mean an infection has reached the kidneys.",
+   "weight": 6,
+   "all": [
+    "painful_pee"
+   ],
+   "any": [
+    "fever",
+    "back_pain"
+   ],
+   "min": 1
+  },
+  {
+   "name": "Urine infection (UTI)",
+   "why": "Burning when you pee, or needing to go often, is the usual sign.",
+   "weight": 5,
+   "all": [
+    "painful_pee"
+   ]
+  },
+  {
+   "name": "Flu",
+   "why": "Flu often comes on fast with a fever, aches, tiredness and a cough.",
+   "weight": 2,
+   "all": [
+    "fever"
+   ],
+   "any": [
+    "body_aches",
+    "tired",
+    "headache",
+    "cough",
+    "sore_throat"
+   ],
+   "min": 1
+  },
+  {
+   "name": "COVID-19",
+   "why": "It can feel like a cold or flu, with a cough, fever or sore throat.",
+   "weight": 1,
+   "any": [
+    "fever",
+    "cough",
+    "sore_throat",
+    "tired",
+    "runny_nose",
+    "body_aches"
+   ],
+   "min": 2
+  },
+  {
+   "name": "Common cold",
+   "why": "A runny nose, sore throat and cough together are the usual pattern.",
+   "weight": 2,
+   "any": [
+    "runny_nose",
+    "sore_throat",
+    "cough"
+   ],
+   "min": 1,
+   "not": [
+    "vomiting",
+    "diarrhea"
+   ]
+  },
+  {
+   "name": "Throat infection",
+   "why": "A sore throat with a fever and no cough can be tonsillitis or strep throat.",
+   "weight": 3,
+   "all": [
+    "sore_throat",
+    "fever"
+   ],
+   "not": [
+    "cough",
+    "runny_nose"
+   ]
+  },
+  {
+   "name": "Chest infection",
+   "why": "A cough with a fever can mean an infection in the chest.",
+   "weight": 2,
+   "all": [
+    "cough",
+    "fever"
+   ]
+  },
+  {
+   "name": "Allergies",
+   "why": "Pollen, dust or pets can cause sneezing, itchy eyes or a cough without a fever.",
+   "weight": 1,
+   "any": [
+    "runny_nose",
+    "red_eye",
+    "cough"
+   ],
+   "min": 1,
+   "not": [
+    "fever",
+    "body_aches"
+   ]
+  },
+  {
+   "name": "Stomach bug",
+   "why": "Vomiting and diarrhea are most often caused by a virus.",
+   "weight": 4,
+   "any": [
+    "vomiting",
+    "diarrhea"
+   ],
+   "min": 1
+  },
+  {
+   "name": "Food poisoning",
+   "why": "It can start hours or days after eating food that has gone bad.",
+   "weight": 3,
+   "any": [
+    "vomiting",
+    "diarrhea"
+   ],
+   "min": 1
+  },
+  {
+   "name": "Migraine",
+   "why": "Migraines cause a strong headache, often with nausea or dizziness.",
+   "weight": 3,
+   "all": [
+    "headache"
+   ],
+   "any": [
+    "vomiting",
+    "dizziness"
+   ],
+   "min": 1,
+   "not": [
+    "fever"
+   ]
+  },
+  {
+   "name": "Tension headache",
+   "why": "Stress, tiredness, screens or missed meals can bring one on.",
+   "weight": 3,
+   "all": [
+    "headache"
+   ],
+   "not": [
+    "fever",
+    "vomiting"
+   ]
+  },
+  {
+   "name": "Not enough fluids",
+   "why": "Being dehydrated can cause headaches, dizziness and tiredness.",
+   "weight": 2,
+   "any": [
+    "headache",
+    "dizziness",
+    "tired"
+   ],
+   "min": 1
+  },
+  {
+   "name": "Low blood pressure when standing",
+   "why": "Getting up quickly can make you dizzy for a moment.",
+   "weight": 3,
+   "all": [
+    "dizziness"
+   ]
+  },
+  {
+   "name": "Inner ear problem",
+   "why": "Trouble in the inner ear can make the room seem to spin.",
+   "weight": 2,
+   "all": [
+    "dizziness"
+   ]
+  },
+  {
+   "name": "Ear infection",
+   "why": "This is the most common cause of earache, above all in children.",
+   "weight": 4,
+   "all": [
+    "earache"
+   ]
+  },
+  {
+   "name": "Conjunctivitis (pink eye)",
+   "why": "Red, gritty or sticky eyes are the usual signs.",
+   "weight": 4,
+   "all": [
+    "red_eye"
+   ]
+  },
+  {
+   "name": "Acid reflux",
+   "why": "Stomach acid coming up causes a burning feeling, often after meals or when lying down.",
+   "weight": 5,
+   "all": [
+    "heartburn"
+   ]
+  },
+  {
+   "name": "Gas or indigestion",
+   "why": "Bloating, a full feeling or pain after meals often comes from these.",
+   "weight": 3,
+   "all": [
+    "stomach_pain"
+   ],
+   "not": [
+    "fever"
+   ]
+  },
+  {
+   "name": "Constipation",
+   "why": "Not enough fiber, water or movement are common reasons.",
+   "weight": 4,
+   "all": [
+    "constipation"
+   ]
+  },
+  {
+   "name": "Muscle strain",
+   "why": "Lifting, bad posture or hard exercise can strain muscles.",
+   "weight": 4,
+   "any": [
+    "back_pain",
+    "body_aches"
+   ],
+   "min": 1,
+   "not": [
+    "fever",
+    "painful_pee"
+   ]
+  },
+  {
+   "name": "A virus with a rash",
+   "why": "Many common viruses cause a fever with a rash.",
+   "weight": 3,
+   "all": [
+    "rash",
+    "fever"
+   ]
+  },
+  {
+   "name": "Allergic reaction or irritation",
+   "why": "Food, plants, soap or insect bites can set off an itchy rash.",
+   "weight": 4,
+   "all": [
+    "rash"
+   ],
+   "not": [
+    "fever"
+   ]
+  },
+  {
+   "name": "Eczema",
+   "why": "Dry, itchy patches that stay or come back can be eczema.",
+   "weight": 3,
+   "all": [
+    "rash"
+   ],
+   "not": [
+    "fever"
+   ],
+   "durations": [
+    "w3",
+    "long"
+   ]
+  },
+  {
+   "name": "Poor sleep or stress",
+   "why": "These are the most common reasons for feeling tired.",
+   "weight": 3,
+   "all": [
+    "tired"
+   ],
+   "not": [
+    "fever"
+   ]
+  },
+  {
+   "name": "Low iron (anemia)",
+   "why": "Low iron can cause tiredness that doesn't go away. A blood test can tell.",
+   "weight": 3,
+   "all": [
+    "tired"
+   ],
+   "not": [
+    "fever"
+   ],
+   "durations": [
+    "w3",
+    "long"
+   ]
+  },
+  {
+   "name": "Another infection",
+   "why": "A fever is the body's normal way of fighting an infection.",
+   "weight": 1,
+   "all": [
+    "fever"
+   ]
+  }
+ ]
+}

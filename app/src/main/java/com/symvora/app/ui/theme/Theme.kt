@@ -32,6 +32,8 @@ class Paint(
     val paintDeep: Color,
     val stripe: Color,
     val alert: Color,
+    val pick: Color,
+    val danger: Color,
     private val emergency: Color,
     private val urgent: Color,
     private val routine: Color,
@@ -39,8 +41,12 @@ class Paint(
 ) {
     val onPaint = Color.White
     val onPaintSoft = Color(0xFFC9E0D7)
-    val danger get() = emergency
 
+    /** What a tick or a filled dot is drawn in. */
+    val mark get() = if (dark) stripe else paint
+    val onMark get() = if (dark) Color(0xFF10302A) else Color.White
+
+    /** Dark enough for white text on top, in both themes. */
     fun of(urgency: Urgency) = when (urgency) {
         Urgency.Emergency -> emergency
         Urgency.Urgent -> urgent
@@ -51,18 +57,20 @@ class Paint(
 
 private val Day = Paint(
     dark = false,
-    wall = Color(0xFFE8F1EB), chalk = Color.White, ink = Color(0xFF10302A), soft = Color(0xFF48635B),
-    line = Color(0xFF8FAA9E), rule = Color(0xFFC6D7CD),
-    paint = Color(0xFF1F5D52), paintDeep = Color(0xFF184A41), stripe = Color(0xFFE9C46A), alert = Color(0xFFFBE4E1),
-    emergency = Color(0xFFB3261E), urgent = Color(0xFFB44A00), routine = Color(0xFF7D6200), selfCare = Color(0xFF2A7446),
+    wall = Color(0xFFE6F0E9), chalk = Color.White, ink = Color(0xFF10302A), soft = Color(0xFF456058),
+    line = Color(0xFF9DB5AA), rule = Color(0xFFC9DACF),
+    paint = Color(0xFF1F5D52), paintDeep = Color(0xFF17483F), stripe = Color(0xFFEBC45F), alert = Color(0xFFFBE4E1),
+    pick = Color(0xFFF7E3A6), danger = Color(0xFFB3261E),
+    emergency = Color(0xFFB3261E), urgent = Color(0xFFA84300), routine = Color(0xFF6F5800), selfCare = Color(0xFF1F6B45),
 )
 
 private val Night = Paint(
     dark = true,
-    wall = Color(0xFF0E1D19), chalk = Color(0xFF172A25), ink = Color(0xFFE9F3ED), soft = Color(0xFFA9C0B6),
-    line = Color(0xFF5D7A6F), rule = Color(0xFF28413A),
-    paint = Color(0xFF1B4F46), paintDeep = Color(0xFF143C35), stripe = Color(0xFFC9A650), alert = Color(0xFF3D1C1A),
-    emergency = Color(0xFFFF8A80), urgent = Color(0xFFFFA65C), routine = Color(0xFFE5C454), selfCare = Color(0xFF7FCF9B),
+    wall = Color(0xFF0D1B17), chalk = Color(0xFF152823), ink = Color(0xFFEAF4EE), soft = Color(0xFFA8C1B7),
+    line = Color(0xFF55736A), rule = Color(0xFF26403A),
+    paint = Color(0xFF1A4D44), paintDeep = Color(0xFF123A33), stripe = Color(0xFFD3AE55), alert = Color(0xFF40201D),
+    pick = Color(0xFF4C4320), danger = Color(0xFFFF9A90),
+    emergency = Color(0xFFB3261E), urgent = Color(0xFFA84300), routine = Color(0xFF6F5800), selfCare = Color(0xFF1F6B45),
 )
 
 val LocalPaint = staticCompositionLocalOf { Day }
@@ -89,7 +97,7 @@ object Type {
 fun SymvoraTheme(dark: Boolean, textScale: Float, content: @Composable () -> Unit) {
     val paint = if (dark) Night else Day
     val scheme = if (dark) {
-        darkColorScheme(primary = paint.selfCareAccent(), surface = paint.wall, onSurface = paint.ink, background = paint.wall, onBackground = paint.ink)
+        darkColorScheme(primary = paint.stripe, surface = paint.wall, onSurface = paint.ink, background = paint.wall, onBackground = paint.ink)
     } else {
         lightColorScheme(primary = paint.paint, surface = paint.wall, onSurface = paint.ink, background = paint.wall, onBackground = paint.ink)
     }
@@ -101,5 +109,3 @@ fun SymvoraTheme(dark: Boolean, textScale: Float, content: @Composable () -> Uni
         MaterialTheme(colorScheme = scheme, typography = Typography(bodyLarge = Type.body, bodyMedium = Type.body, labelLarge = Type.button), content = content)
     }
 }
-
-private fun Paint.selfCareAccent() = of(Urgency.SelfCare)

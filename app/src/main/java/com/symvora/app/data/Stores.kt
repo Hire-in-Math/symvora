@@ -15,7 +15,8 @@ class HistoryStore(context: Context) {
 
     fun load(): List<Entry> = try {
         val array = JSONArray(file.openRead().bufferedReader().use { it.readText() })
-        List(array.length()) { Entry.fromJson(array.getJSONObject(it)) }
+        // Skips any entry that can't be read, so one bad entry never costs the rest.
+        (0 until array.length()).mapNotNull { i -> runCatching { Entry.fromJson(array.getJSONObject(i)) }.getOrNull() }
     } catch (e: IOException) {
         emptyList() // Nothing saved yet.
     } catch (e: JSONException) {
@@ -34,6 +35,15 @@ class SettingsStore(context: Context) {
     var agreed: Boolean
         get() = prefs.getBoolean("agreed", false)
         set(value) = prefs.edit { putBoolean("agreed", value) }
+
+    var useAi: Boolean
+        get() = prefs.getBoolean("useAi", true)
+        set(value) = prefs.edit { putBoolean("useAi", value) }
+
+    /** Who the last check was for, so it doesn't have to be picked every time. */
+    var person: Pair<String, List<String>>
+        get() = (prefs.getString("age", null) ?: "adult") to prefs.getStringSet("extras", null).orEmpty().toList()
+        set(value) = prefs.edit { putString("age", value.first).putStringSet("extras", value.second.toSet()) }
 
     var look: Look
         get() = Look.entries.find { it.name == prefs.getString("look", null) } ?: Look.System

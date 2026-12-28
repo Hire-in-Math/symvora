@@ -2,10 +2,14 @@ package com.symvora.app
 
 import android.content.Context
 import android.os.ParcelFileDescriptor
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
+import androidx.compose.ui.test.onAllNodesWithContentDescription
+import androidx.compose.ui.test.onAllNodesWithText
+import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
@@ -15,13 +19,9 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.espresso.Espresso
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
-import com.symvora.app.data.Age
 import com.symvora.app.data.Answer
-import com.symvora.app.data.ApiException
-import com.symvora.app.data.Cause
-import com.symvora.app.data.Duration
+import com.symvora.app.data.Input
 import com.symvora.app.data.Services
-import com.symvora.app.data.Severity
 import com.symvora.app.data.SymptomApi
 import com.symvora.app.data.Urgency
 import org.junit.Assert.assertEquals
@@ -38,23 +38,14 @@ class AppFlowTest {
     val compose = createEmptyComposeRule()
 
     private class FakeApi : SymptomApi {
-        var failure: String? = null
+        var ai = false
         val asked = mutableListOf<String>()
         val reports = mutableListOf<String>()
 
-        override suspend fun check(symptoms: String, age: Age?, duration: Duration?, severity: Severity?): Answer {
+        override suspend fun hasAi() = ai
+        override suspend fun check(symptoms: String, input: Input): Answer {
             asked += symptoms
-            failure?.let { throw ApiException(it) }
-            return Answer(
-                Urgency.Urgent,
-                "This needs a check-up soon, sooner if the pain gets worse.",
-                listOf(
-                    Cause("Stomach infection", "Fever with stomach pain and vomiting could be an infection in the gut."),
-                    Cause("Appendicitis", "Pain that moves to the lower right side with a fever could be an inflamed appendix."),
-                ),
-                listOf("Take small sips of clean water or oral rehydration solution.", "Rest, and don't eat until the vomiting settles.", "See a doctor or clinic today or tomorrow."),
-                listOf("Pain that becomes severe or moves to the lower right side", "Blood in vomit or stool", "No urine for 8 hours"),
-            )
+            return Answer(Urgency.Urgent, "The AI thinks this needs a check-up soon.", steps = listOf("See a clinic tomorrow."))
         }
 
         override suspend fun report(reason: String, answer: Answer) {
@@ -74,7 +65,9 @@ class AppFlowTest {
 
     private fun tap(text: String) = compose.onNodeWithText(text).performClick()
     private fun tapBelow(text: String) = compose.onNodeWithText(text).performScrollTo().performClick()
+    private fun pick(area: String) = compose.onNodeWithContentDescription(area).performScrollTo().performClick()
     private fun see(text: String) = compose.onNodeWithText(text).assertIsDisplayed()
+    private fun seeBelow(text: String) = compose.onNodeWithText(text).performScrollTo().assertIsDisplayed()
 
     private fun shot(name: String) {
         compose.waitForIdle()
@@ -84,77 +77,130 @@ class AppFlowTest {
     }
 
     @Test
-    fun checkSymptomsThenFindThemInHistory() {
+    fun checkWithoutAiThenFollowUp() {
         ActivityScenario.launch(MainActivity::class.java).use { app ->
-            see("Not feeling well?")
+            see("Feeling unwell? Start here.")
             shot("1-welcome")
-            tap("I understand, continue")
+            tap("I understand, start")
+            shot("2-home")
 
-            compose.onNodeWithText("Check symptoms").assertIsNotEnabled()
-            shot("2-check")
-            tapBelow("Fever")
-            tapBelow("Vomiting")
-            tapBelow("Today")
+            pick("Head")
+            shot("3-sheet")
+            tap("Headache")
+            tap("Done")
+            pick("Whole body")
+            tap("Fever")
+            tap("Done")
+            shot("4-chosen")
+            tap("Continue")
+
+            see("Who is this for?")
+            tap("Continue")
+            shot("5-signs")
+            tap("None of these")
+            compose.onNodeWithText("See my answer").assertIsNotEnabled()
+            tap("2 to 4 days")
             tapBelow("Moderate")
-            shot("3-filled")
-            tap("Check symptoms")
+            shot("6-details")
+            tap("See my answer")
 
-            see("This needs a check-up soon, sooner if the pain gets worse.")
-            assertEquals(listOf("Fever, Vomiting"), api.asked)
-            shot("4-answer")
+            see("You can usually look after this at home.")
+            assertEquals(emptyList<String>(), api.asked)
+            shot("7-answer")
+            tapBelow("Flu")
+            seeBelow("Flu often comes on fast with a fever, aches, tiredness and a cough.")
+            shot("8-causes")
 
-            tapBelow("Report this answer")
+            tapBelow("Report a problem with this answer")
             tap("It could be unsafe")
-            shot("5-report")
             tap("Send report")
             see("Report sent")
             tap("Close")
             assertEquals(listOf("unsafe"), api.reports)
 
-            tap("History")
-            see("Fever, Vomiting")
-            shot("6-history")
+            tapBelow("Show this to a health worker")
+            see("For your health worker")
+            shot("9-summary")
+            tap("Close")
+
+            tapBelow("Worse")
+            tap("Check again")
+            see("Is any of this happening now?")
+            tap("Stiff neck, or bright light hurts the eyes")
+            tap("See what to do now")
+            see("Get emergency help now.")
+            shot("10-emergency")
+            tap("Done")
+
             tap("Settings")
             tap("Dark")
-            shot("7-dark")
-
+            shot("11-settings")
             // History and settings must survive the app being restarted.
             app.recreate()
+            tap("Check")
+            shot("12-dark")
             tap("History")
-            tap("Fever, Vomiting")
-            see("This needs a check-up soon, sooner if the pain gets worse.")
-            shot("8-dark-answer")
+            compose.onAllNodesWithText("Headache, fever").assertCountEquals(2)
+            shot("13-history")
         }
         ActivityScenario.launch(MainActivity::class.java).use {
             tap("History")
-            see("Fever, Vomiting")
+            compose.onAllNodesWithText("Headache, fever").assertCountEquals(2)
+            compose.onAllNodesWithContentDescription("Delete this check")[0].performClick()
+            compose.onAllNodesWithText("Headache, fever").assertCountEquals(1)
+            tap("Undo")
+            compose.onAllNodesWithText("Headache, fever").assertCountEquals(2)
         }
     }
 
     @Test
-    fun warnsAboutEmergenciesAndSendsNoCrisisToTheServer() {
+    fun ownWordsAndBackButton() {
         ActivityScenario.launch(MainActivity::class.java).use {
-            tap("I understand, continue")
-            compose.onNode(hasSetTextAction()).performTextInput("I have chest pain")
-            compose.onNodeWithText("This can be an emergency: chest pain", substring = true).performScrollTo().assertIsDisplayed()
-            shot("9-keyboard")
-            compose.onNodeWithText("History").assertDoesNotExist() // The tabs make room for the keyboard...
-            Espresso.closeSoftKeyboard()
-            Thread.sleep(1000)
-            see("History") // ...and come back after it.
+            tap("I understand, start")
+            tap("Or type it in your own words")
+            compose.onNode(hasSetTextAction()).performTextInput("my throat hurts and chest pain")
+            compose.onNodeWithText("This can be an emergency: chest pain", substring = true).assertIsDisplayed()
+            shot("14-typing")
+            tapBelow("Add what I wrote")
+            compose.onNodeWithContentDescription("Remove Sore throat").assertIsDisplayed()
+            tapBelow("Continue")
+            see("Who is this for?")
+            Espresso.pressBack()
+            see("Where does it hurt?")
 
-            api.failure = "Couldn't reach Symvora."
-            tap("Check symptoms")
-            compose.onNodeWithText("Couldn't reach Symvora.").performScrollTo().assertIsDisplayed()
-
-            compose.onNode(hasSetTextAction()).performScrollTo().performTextInput(" and I want to die")
-            Espresso.closeSoftKeyboard()
-            tap("Check symptoms")
+            tap("Or type it in your own words")
+            compose.onNode(hasSetTextAction()).performTextInput("I want to die")
+            tapBelow("Add what I wrote")
             see("You deserve help right now")
-            assertEquals(1, api.asked.size)
             tap("Go back")
+
+            tap("Guides")
+            tapBelow("Cough")
+            see("Most coughs clear up within 3 to 4 weeks.")
+            shot("15-guide")
+            Espresso.pressBack()
+            see("What helps at home, and when to get care. They work without internet.")
             tap("History")
-            see("Your past checks will be listed here. They're saved only on this phone.")
+            see("Your checks will be listed here, so you can track how you feel and show a health worker. They're saved only on this phone.")
+        }
+    }
+
+    @Test
+    fun aiCanRaiseTheLevel() {
+        api.ai = true
+        ActivityScenario.launch(MainActivity::class.java).use {
+            tap("I understand, start")
+            pick("Skin")
+            tap("Rash")
+            tap("Done")
+            tap("Continue")
+            tap("Continue")
+            tap("None of these")
+            tap("Today or yesterday")
+            tapBelow("Mild")
+            tap("See my answer")
+            see("The AI thinks this needs a check-up soon.")
+            assertEquals(listOf("Rash"), api.asked)
         }
     }
 }
